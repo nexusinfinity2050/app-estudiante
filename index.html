@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>Nexus Infinity — Comedor Educativo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --nx-dark:#0d0d2b;
+  --nx-dark2:#1a1a3e;
+  --nx-dark3:#2a2a5a;
+  --nx-purple:#534AB7;
+  --nx-purple-l:#EEEDFE;
+  --nx-purple-m:#AFA9EC;
+  --nx-teal:#1D9E75;
+  --nx-teal-l:#E1F5EE;
+  --nx-amber:#EF9F27;
+  --nx-amber-l:#FAEEDA;
+  --nx-red:#E24B4A;
+  --nx-red-l:#FCEBEB;
+  --nx-blue:#185FA5;
+  --nx-blue-l:#E6F1FB;
+  --nx-coral:#993C1D;
+  --nx-coral-l:#FAECE7;
+  --nx-green:#639922;
+  --nx-green-l:#EAF3DE;
+  --bg:#f4f5f9;
+  --card:#fff;
+  --border:#e0e2ee;
+  --text:#111;
+  --text2:#555;
+  --text3:#888;
+  --font:'DM Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{
+  width:100%;height:100%;
+  font-family:var(--font);
+  background:var(--nx-dark);
+  overflow:hidden;
+}
+#app{
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:var(--bg);
+}
+/* STATUS BAR */
+.sb{
+  background:var(--nx-dark);
+  padding:env(safe-area-inset-top, 10px) 20px 8px;
+  min-height:44px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-shrink:0;
+}
+.st{color:#fff;font-size:13px;font-weight:500;}
+.si{display:flex;gap:6px;align-items:center;}
+.si span{color:#fff;font-size:11px;}
+/* HEADERS */
+.app-hdr{background:var(--nx-dark);padding:10px 16px 14px;flex-shrink:0;}
+.page-hdr{background:var(--nx-dark);padding:10px 16px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.brand-row{display:flex;align-items:center;gap:8px;margin-bottom:2px;}
+.brand-logo{width:28px;height:28px;background:var(--nx-purple);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.brand-name{color:#fff;font-size:15px;font-weight:600;letter-spacing:0.2px;}
+.brand-sub{color:var(--nx-purple-m);font-size:9px;letter-spacing:1.2px;text-transform:uppercase;}
+.back-btn{width:32px;height:32px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;flex-shrink:0;}
+.page-title{color:#fff;font-size:15px;font-weight:600;}
+.page-sub{color:var(--nx-purple-m);font-size:11px;}
+/* SCROLL */
+.scr{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;}
+/* PAGES */
+.pg{display:none;flex-direction:column;height:100%;}
+.pg.active{display:flex;}
+/* BOTTOM NAV */
+.bn{
+  background:var(--card);
+  display:flex;
+  border-top:0.5px solid var(--border);
+  padding:6px 0;
+  padding-bottom:max(6px, env(safe-area-inset-bottom, 6px));
+  flex-shrink:0;
+}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 1px;border:none;background:transparent;}
+.nl{font-size:10px;color:var(--text3);font-family:var(--font);}
+.ni.active .nl{color:var(--nx-purple);font-weight:600;}
+/* CARDS */
+.saldo-card{background:var(--nx-dark2);margin:0 14px 12px;border-radius:16px;padding:14px 16px;border:0.5px solid var(--nx-dark3);}
+.saldo-lbl{color:var(--nx-purple-m);font-size:11px;margin-bottom:4px;}
+.saldo-amt{color:#fff;font-size:30px;font-weight:600;}
+.saldo-amt span{font-size:15px;color:var(--nx-purple-m);font-weight:400;}
+.saldo-alert{background:#2d1a00;border-radius:8px;padding:6px 10px;margin-top:8px;display:flex;align-items:center;gap:6px;}
+/* QUICK ACTIONS */
+.qa{display:flex;gap:6px;padding:0 14px 12px;}
+.qb{flex:1;background:var(--card);border-radius:12px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;border:0.5px solid var(--border);}
+.qi{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.ql{font-size:10px;color:var(--text2);text-align:center;line-height:1.2;font-weight:500;}
+/* ALERTS */
+.ab{margin:0 14px 10px;border-radius:12px;padding:10px 12px;display:flex;align-items:flex-start;gap:8px;}
+.ab.am{background:var(--nx-amber-l);border:0.5px solid var(--nx-amber);}
+.ab.pu{background:var(--nx-purple-l);border:0.5px solid #7F77DD;}
+.ab.gr{background:var(--nx-teal-l);border:0.5px solid var(--nx-teal);}
+.ab.rd{background:var(--nx-red-l);border:0.5px solid var(--nx-red);}
+.abi{width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.abt{font-size:12px;font-weight:600;}
+.abd{font-size:11px;margin-top:1px;line-height:1.4;}
+.abt.am{color:#633806;}.abd.am{color:#854F0B;}
+.abt.pu{color:#3C3489;}.abd.pu{color:#534AB7;}
+.abt.gr{color:#085041;}.abd.gr{color:#1D9E75;}
+.abt.rd{color:#791F1F;}.abd.rd{color:#A32D2D;}
+/* SECTION TITLE */
+.stl{font-size:11px;font-weight:600;color:var(--text3);padding:0 14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.7px;}
+/* MENU CARD */
+.mkc{background:var(--card);border-radius:14px;margin:0 14px 10px;padding:12px;border:0.5px solid var(--border);display:flex;gap:10px;}
+.mki{width:58px;height:58px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mkt{font-size:10px;padding:2px 7px;border-radius:20px;display:inline-block;margin-bottom:4px;}
+.mkn{font-size:13px;font-weight:600;color:var(--text);}
+.mkd{font-size:11px;color:var(--text3);line-height:1.4;}
+.mkp{font-size:13px;font-weight:600;color:var(--nx-purple);margin-top:4px;}
+/* SNACKS */
+.skr{display:flex;gap:8px;padding:0 14px 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.sk{background:var(--card);border-radius:12px;padding:8px;min-width:85px;border:0.5px solid var(--border);flex-shrink:0;}
+.ski{width:54px;height:44px;border-radius:8px;margin-bottom:5px;display:flex;align-items:center;justify-content:center;}
+.skn{font-size:10px;color:var(--text);font-weight:500;}
+.skp{font-size:11px;color:var(--nx-purple);font-weight:600;}
+/* WALLET METHODS */
+.wm{background:var(--card);border-radius:12px;margin:0 14px 8px;padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;border:0.5px solid var(--border);}
+.wmii{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.wmt{font-size:13px;font-weight:600;color:var(--text);}
+.wms{font-size:11px;color:var(--text3);}
+/* HISTORY */
+.hi{background:var(--card);border-radius:12px;margin:0 14px 6px;padding:10px 14px;display:flex;align-items:center;gap:10px;border:0.5px solid var(--border);}
+.hii{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.hitt{font-size:12px;font-weight:600;color:var(--text);}
+.hid{font-size:11px;color:var(--text3);}
+.hia{font-size:13px;font-weight:600;margin-left:auto;flex-shrink:0;}
+.neg{color:var(--nx-red);}.pos{color:var(--nx-teal);}
+/* TABS */
+.tb{display:flex;background:var(--card);border-radius:12px;margin:12px 14px 0;padding:4px;border:0.5px solid var(--border);flex-shrink:0;}
+.tbb{flex:1;padding:8px 4px;border:none;background:transparent;border-radius:9px;font-size:13px;font-weight:500;color:var(--text3);cursor:pointer;font-family:var(--font);}
+.tbb.active{background:var(--nx-purple);color:#fff;font-weight:600;}
+/* METRICS */
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 14px;}
+.mca{background:var(--card);border-radius:12px;padding:10px 8px;text-align:center;border:0.5px solid var(--border);}
+.mcv{font-size:17px;font-weight:600;color:var(--nx-purple);}
+.mcl{font-size:10px;color:var(--text3);margin-top:2px;}
+/* BARS */
+.brs-wrap{padding:0 14px 12px;}
+.brs-title{font-size:12px;color:var(--text2);margin-bottom:8px;font-weight:500;}
+.brs{display:flex;align-items:flex-end;gap:4px;height:80px;background:var(--card);border-radius:12px;padding:8px 10px 6px;border:0.5px solid var(--border);}
+.bc{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.br{width:100%;border-radius:4px 4px 0 0;min-height:4px;}
+.bl{font-size:9px;color:var(--text3);}
+.bv{font-size:9px;color:var(--nx-purple);font-weight:600;}
+/* WEEK DAYS */
+.wd{background:var(--card);border-radius:12px;margin:0 14px 6px;padding:9px 12px;border:0.5px solid var(--border);}
+.wdh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
+.wdd{font-size:12px;font-weight:600;color:var(--text);}
+.wdt{font-size:12px;font-weight:600;color:var(--nx-purple);}
+.wdi{margin-top:6px;padding-top:6px;border-top:0.5px solid #eee;}
+.wdir{display:flex;justify-content:space-between;margin-bottom:3px;}
+.wdin{font-size:11px;color:var(--text2);}
+.wdip{font-size:11px;color:var(--text3);}
+/* PIE */
+.pie-card{background:var(--card);border-radius:12px;border:0.5px solid var(--border);padding:12px;margin:0 14px 12px;display:flex;gap:12px;align-items:center;}
+.leg{display:flex;flex-direction:column;gap:6px;flex:1;}
+.lr{display:flex;align-items:center;gap:6px;}
+.ld{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.ll{font-size:11px;color:var(--text2);}
+.lv{font-size:11px;font-weight:600;color:var(--text);margin-left:auto;}
+/* NUTRI */
+.nutri{display:flex;gap:8px;padding:0 14px 12px;}
+.nc{flex:1;background:var(--card);border-radius:12px;padding:8px;border:0.5px solid var(--border);text-align:center;}
+.nv{font-size:14px;font-weight:600;}
+.nll{font-size:10px;color:var(--text3);margin-top:2px;}
+/* BADGES */
+.bp2{font-size:10px;padding:2px 7px;border-radius:20px;display:inline-block;}
+.bpg{background:var(--nx-teal-l);color:#085041;}
+.bpa{background:var(--nx-amber-l);color:#633806;}
+.bpp{background:var(--nx-purple-l);color:#3C3489;}
+/* NOTIF TOGGLE */
+.nfr{background:var(--card);border-radius:12px;margin:0 14px 8px;padding:12px 14px;display:flex;align-items:center;border:0.5px solid var(--border);}
+.nfi{flex:1;}
+.nft{font-size:13px;font-weight:600;color:var(--text);}
+.nfd{font-size:11px;color:var(--text3);margin-top:2px;}
+.tg{width:44px;height:26px;border-radius:13px;cursor:pointer;display:flex;align-items:center;padding:3px;border:none;flex-shrink:0;transition:background 0.2s,justify-content 0.2s;}
+.tg.on{background:var(--nx-purple);justify-content:flex-end;}
+.tg.off{background:#ccc;justify-content:flex-start;}
+.tgt{width:20px;height:20px;background:#fff;border-radius:50%;}
+.bl2{background:var(--nx-blue-l);color:var(--nx-blue);font-size:10px;padding:3px 8px;border-radius:20px;flex-shrink:0;}
+/* CHAT */
+.ca{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.mb{max-width:82%;padding:9px 12px;border-radius:14px;font-size:12px;line-height:1.6;font-family:var(--font);}
+.mai{background:var(--card);color:var(--text);border:0.5px solid var(--border);align-self:flex-start;border-bottom-left-radius:4px;}
+.mu{background:var(--nx-purple);color:#fff;align-self:flex-end;border-bottom-right-radius:4px;}
+.mt{font-size:10px;color:var(--text3);margin-top:-4px;}
+.mtr{align-self:flex-end;}
+.av{display:flex;align-items:flex-end;gap:6px;}
+.avd{width:24px;height:24px;background:var(--nx-purple-l);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cir{background:var(--card);padding:8px 12px;display:flex;align-items:center;gap:8px;border-top:0.5px solid var(--border);flex-shrink:0;padding-bottom:max(8px,env(safe-area-inset-bottom,8px));}
+.cin{flex:1;background:var(--bg);border:none;border-radius:20px;padding:9px 14px;font-size:13px;color:var(--text);outline:none;font-family:var(--font);}
+.cvb{width:36px;height:36px;background:var(--nx-purple);border-radius:50%;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;flex-shrink:0;}
+.csb{width:36px;height:36px;background:var(--nx-purple-l);border-radius:50%;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;flex-shrink:0;}
+/* FORMS */
+.ifl{font-size:12px;color:var(--text2);margin-bottom:4px;padding:0 14px;}
+.iff{width:calc(100% - 28px);background:var(--card);border:0.5px solid #ccc;border-radius:10px;padding:10px 12px;font-size:14px;color:var(--text);margin:0 14px 10px;display:block;font-family:var(--font);}
+.ifsel{width:calc(100% - 28px);background:var(--card);border:0.5px solid #ccc;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--text);margin:0 14px 10px;display:block;height:42px;font-family:var(--font);}
+.btn-p{width:calc(100% - 28px);margin:4px 14px;background:var(--nx-purple);color:#fff;border:none;border-radius:12px;padding:14px;font-size:14px;font-weight:600;cursor:pointer;display:block;font-family:var(--font);}
+.btn-o{width:calc(100% - 28px);margin:4px 14px 8px;background:transparent;color:var(--nx-purple);border:1.5px solid var(--nx-purple);border-radius:12px;padding:13px;font-size:14px;font-weight:600;cursor:pointer;display:block;font-family:var(--font);}
+/* RECEIPT */
+.rh{background:var(--nx-dark);padding:14px 16px 16px;text-align:center;flex-shrink:0;}
+.rlr{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:4px;}
+.rbody{padding:16px;}
+.rr{display:flex;justify-content:space-between;margin-bottom:6px;}
+.rl{font-size:12px;color:var(--text3);}
+.rv{font-size:12px;font-weight:600;color:var(--text);}
+.dd{border:none;border-top:1.5px dashed var(--border);margin:10px 0;}
+.rlabel{font-size:11px;font-weight:600;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.7px;}
+/* RECIBO SELECTOR */
+.rec-opt{background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px;border:0.5px solid var(--border);display:flex;align-items:center;gap:12px;cursor:pointer;}
+.rec-opt.featured{border:2px solid var(--nx-purple);}
+/* QR */
+.qr-box{width:200px;height:200px;background:var(--card);border-radius:16px;border:2.5px solid var(--nx-purple);display:flex;align-items:center;justify-content:center;margin:12px auto;}
+/* NOTIF ITEMS */
+.notif-item{background:var(--card);border-radius:12px;margin:0 14px 6px;padding:10px 14px;display:flex;align-items:center;gap:10px;border:0.5px solid var(--border);}
+/* DAY NAV */
+.day-nav{padding:0 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+.day-btn{background:var(--card);border:0.5px solid var(--border);border-radius:8px;padding:6px 12px;font-size:11px;cursor:pointer;font-family:var(--font);color:var(--text);}
+.day-lbl{font-size:12px;font-weight:600;color:var(--text);}
+/* PROFILE SECTION */
+.sec-hdr{padding:8px 14px 6px;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;}
+/* VOICE ANIM */
+.voice-wave{display:flex;gap:3px;align-items:center;}
+.voice-wave span{width:3px;background:var(--nx-purple);border-radius:2px;display:block;}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ========== INICIO ========== -->
+<div class="pg active" id="p-home">
+  <div class="sb"><span class="st">9:41</span><div class="si"><span>●●●</span><span>WiFi</span><span>82%</span></div></div>
+  <div class="app-hdr">
+    <div class="brand-row">
+      <div class="brand-logo"><svg viewBox="0 0 16 16" fill="none" width="16" height="16"><polygon points="8,1 15,4.5 15,11.5 8,15 1,11.5 1,4.5" fill="none" stroke="#AFA9EC" stroke-width="1"/><polygon points="8,4 12,6.5 12,9.5 8,12 4,9.5 4,6.5" fill="#AFA9EC"/></svg></div>
+      <div><div class="brand-name">Nexus Infinity</div><div class="brand-sub">Corporation · Comedor Inteligente</div></div>
+      <button onclick="G('p-notif')" style="margin-left:auto;width:36px;height:36px;background:rgba(255,255,255,0.08);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;position:relative;">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2a4 4 0 00-4 4v3l-1 1.5h10L12 9V6a4 4 0 00-4-4z" fill="#AFA9EC"/><path d="M6.5 13.5a1.5 1.5 0 003 0" stroke="#AFA9EC" stroke-width="1.2" fill="none"/></svg>
+        <div style="width:8px;height:8px;background:#E24B4A;border-radius:50%;position:absolute;top:6px;right:6px;border:1.5px solid #0d0d2b;"></div>
+      </button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+      <div><div style="color:#AFA9EC;font-size:12px;">Bienvenido,</div><div style="color:#fff;font-size:16px;font-weight:600;">Carlos Mamani · 7° B</div></div>
+      <div style="width:36px;height:36px;background:var(--nx-purple);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;">CM</div>
+    </div>
+  </div>
+  <div class="scr">
+    <div style="height:12px;"></div>
+    <div class="saldo-card">
+      <div class="saldo-lbl">Saldo disponible</div>
+      <div class="saldo-amt"><span>Bs. </span>42.50</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+        <div style="font-size:11px;color:#AFA9EC;">Proyección: 3 días restantes</div>
+        <button onclick="G('p-wallet')" style="background:var(--nx-purple);color:#fff;border:none;border-radius:8px;padding:5px 12px;font-size:11px;cursor:pointer;font-family:var(--font);font-weight:500;">Recargar</button>
+      </div>
+      <div class="saldo-alert">
+        <div style="width:6px;height:6px;background:var(--nx-amber);border-radius:50%;flex-shrink:0;"></div>
+        <div style="color:var(--nx-amber);font-size:11px;">Saldo bajo (≤50 Bs.) — Padres notificados</div>
+      </div>
+    </div>
+    <div class="qa">
+      <div class="qb" onclick="G('p-qr')"><div class="qi" style="background:var(--nx-purple-l);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="6" height="6" rx="1" stroke="#534AB7" stroke-width="1.4" fill="none"/><rect x="10" y="2" width="6" height="6" rx="1" stroke="#534AB7" stroke-width="1.4" fill="none"/><rect x="2" y="10" width="6" height="6" rx="1" stroke="#534AB7" stroke-width="1.4" fill="none"/><rect x="3.5" y="3.5" width="3" height="3" fill="#534AB7" rx="0.5"/><rect x="11.5" y="3.5" width="3" height="3" fill="#534AB7" rx="0.5"/><rect x="3.5" y="11.5" width="3" height="3" fill="#534AB7" rx="0.5"/><path d="M10 10h2v2h-2zM12 12h2v2h-2zM10 14h2v2h-2z" fill="#534AB7"/></svg></div><div class="ql">Mi QR</div></div>
+      <div class="qb" onclick="G('p-menu')"><div class="qi" style="background:var(--nx-teal-l);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="3" width="12" height="12" rx="2" stroke="#1D9E75" stroke-width="1.3" fill="none"/><path d="M6 7h6M6 10h4" stroke="#1D9E75" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="ql">Menú</div></div>
+      <div class="qb" onclick="G('p-wallet')"><div class="qi" style="background:var(--nx-amber-l);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="5" width="14" height="10" rx="2" stroke="#BA7517" stroke-width="1.3" fill="none"/><path d="M2 8h14" stroke="#BA7517" stroke-width="1.3"/><circle cx="13" cy="12" r="1.5" fill="#BA7517"/></svg></div><div class="ql">Billetera</div></div>
+      <div class="qb" onclick="G('p-consumo')"><div class="qi" style="background:var(--nx-blue-l);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 13l4-5 3 3 3-4 4 6H3z" stroke="#185FA5" stroke-width="1.3" fill="none" stroke-linejoin="round"/></svg></div><div class="ql">Consumo</div></div>
+      <div class="qb" onclick="G('p-chat')"><div class="qi" style="background:var(--nx-coral-l);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 4h12a1 1 0 011 1v7a1 1 0 01-1 1H6l-3 2V5a1 1 0 011-1z" stroke="#993C1D" stroke-width="1.3" fill="none"/></svg></div><div class="ql">IA</div></div>
+    </div>
+
+    <!-- Orden destacada -->
+    <div onclick="G('p-orden')" style="background:var(--nx-dark2);border-radius:14px;margin:0 14px 12px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;border:0.5px solid var(--nx-dark3);">
+      <div style="width:44px;height:44px;background:var(--nx-purple);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="2" width="16" height="18" rx="2" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M7 7h8M7 10h8M7 13h5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><circle cx="16" cy="16" r="5" fill="#534AB7" stroke="#AFA9EC" stroke-width="1.2"/><path d="M14.5 16l1 1 2-2" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </div>
+      <div style="flex:1;">
+        <div style="color:#fff;font-size:13px;font-weight:600;">Nueva orden de pedido</div>
+        <div style="color:#AFA9EC;font-size:11px;margin-top:2px;">Genera tu código QR de almuerzo y snacks</div>
+      </div>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="#AFA9EC" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </div>
+    <div class="ab am">
+      <div class="abi" style="background:var(--nx-amber);"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1l5 9H1L6 1z" fill="#fff"/><path d="M6 5v2.5M6 9h.01" stroke="#633806" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div style="flex:1;"><div class="abt am">Selecciona tu menú para mañana</div><div class="abd am">Tienes hasta las 20:00. Alerta IA activa.</div></div>
+      <button onclick="G('p-menu')" style="margin-left:6px;background:var(--nx-amber);color:#412402;border:none;border-radius:8px;padding:5px 8px;font-size:11px;cursor:pointer;flex-shrink:0;font-family:var(--font);font-weight:500;">Elegir</button>
+    </div>
+    <div class="ab gr">
+      <div class="abi" style="background:var(--nx-teal);"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+      <div><div class="abt gr">Almuerzo recogido hoy — 11:45</div><div class="abd gr">Pollo a la plancha · Notif. enviada a mamá</div></div>
+    </div>
+    <div class="stl">Menú del día</div>
+    <div class="mkc">
+      <div class="mki" style="background:var(--nx-green-l);"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" fill="#C0DD97"/><ellipse cx="16" cy="20" rx="9" ry="5" fill="#639922"/><ellipse cx="16" cy="14" rx="6" ry="4" fill="#97C459"/></svg></div>
+      <div><div class="mkt" style="background:var(--nx-teal-l);color:#085041;">Almuerzo del día</div><div class="mkn">Pollo a la plancha con arroz</div><div class="mkd">Arroz, pollo, ensalada y refresco</div><div class="mkp">Bs. 12.00 · 580 kcal</div></div>
+    </div>
+    <div class="stl">Snacks disponibles</div>
+    <div class="skr">
+      <div class="sk"><div class="ski" style="background:var(--nx-amber-l);"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="16" rx="8" ry="6" fill="#EF9F27"/><ellipse cx="14" cy="12" rx="5" ry="4" fill="#FAC775"/></svg></div><div class="skn">Empanada</div><div class="skp">Bs. 4.00</div></div>
+      <div class="sk"><div class="ski" style="background:var(--nx-green-l);"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="6" y="10" width="16" height="12" rx="3" fill="#97C459"/><rect x="9" y="7" width="10" height="5" rx="2" fill="#C0DD97"/></svg></div><div class="skn">Sandwich</div><div class="skp">Bs. 5.50</div></div>
+      <div class="sk"><div class="ski" style="background:var(--nx-purple-l);"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="8" fill="#AFA9EC"/><circle cx="11" cy="12" r="2" fill="#7F77DD"/><circle cx="17" cy="15" r="1.5" fill="#7F77DD"/></svg></div><div class="skn">Yogur</div><div class="skp">Bs. 6.00</div></div>
+      <div class="sk"><div class="ski" style="background:var(--nx-coral-l);"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="8" y="8" width="12" height="14" rx="2" fill="#F0997B"/><rect x="11" y="5" width="6" height="5" rx="1.5" fill="#F5C4B3"/></svg></div><div class="skn">Jugo</div><div class="skp">Bs. 3.50</div></div>
+    </div>
+    <div style="height:8px;"></div>
+  </div>
+  <div class="bn">
+    <button class="ni active" onclick="G('p-home')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 9l7-6 7 6v8H13v-5H7v5H3V9z" stroke="#534AB7" stroke-width="1.4" fill="none"/></svg><span class="nl" style="color:#534AB7;">Inicio</span></button>
+    <button class="ni" onclick="G('p-menu')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#888" stroke-width="1.4" fill="none"/><path d="M7 8h6M7 11h4" stroke="#888" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl">Menú</span></button>
+    <button class="ni" onclick="G('p-wallet')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="6" width="16" height="11" rx="2" stroke="#888" stroke-width="1.4" fill="none"/><path d="M2 9h16" stroke="#888" stroke-width="1.4"/><circle cx="15" cy="13.5" r="1.5" fill="#888"/></svg><span class="nl">Billetera</span></button>
+    <button class="ni" onclick="G('p-consumo')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 14l4-5 3 3 3-4 4 6H4z" stroke="#888" stroke-width="1.4" fill="none" stroke-linejoin="round"/></svg><span class="nl">Consumo</span></button>
+    <button class="ni" onclick="G('p-orden')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="2" width="14" height="16" rx="2" stroke="#888" stroke-width="1.4" fill="none"/><path d="M7 7h6M7 10h6M7 13h4" stroke="#888" stroke-width="1.2" stroke-linecap="round"/><circle cx="14" cy="14" r="4" fill="#f4f5f9" stroke="#888" stroke-width="1.3"/><path d="M12.5 14l1 1 2-2" stroke="#888" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl">Orden</span></button>
+    <button class="ni" onclick="G('p-chat')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 5h12a1 1 0 011 1v7a1 1 0 01-1 1H7l-3 2V6a1 1 0 011-1z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">IA</span></button>
+    <button class="ni" onclick="G('p-config')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="#888" stroke-width="1.4" fill="none"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="#888" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl">Config.</span></button>
+  </div>
+</div>
+
+<!-- ========== QR ========== -->
+<div class="pg" id="p-qr">
+  <div class="sb"><span class="st">9:41</span><div class="si"><span>●●●</span><span>82%</span></div></div>
+  <div class="page-hdr"><button class="back-btn" onclick="G('p-home')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></button><div><div class="page-title">Mi código QR</div><div class="page-sub">Retiro de almuerzo en el comedor</div></div></div>
+  <div class="scr">
+    <div style="display:flex;flex-direction:column;align-items:center;padding:16px 14px;">
+      <div style="background:var(--nx-purple-l);border-radius:10px;padding:6px 16px;margin-bottom:6px;text-align:center;"><span style="font-size:11px;color:var(--nx-purple);font-weight:600;">Carlos Mamani · 7° B · ID-20847</span></div>
+      <div class="qr-box">
+        <svg width="160" height="160" viewBox="0 0 160 160" fill="none"><rect x="10" y="10" width="50" height="50" rx="4" stroke="#534AB7" stroke-width="3" fill="none"/><rect x="100" y="10" width="50" height="50" rx="4" stroke="#534AB7" stroke-width="3" fill="none"/><rect x="10" y="100" width="50" height="50" rx="4" stroke="#534AB7" stroke-width="3" fill="none"/><rect x="20" y="20" width="30" height="30" rx="2" fill="#534AB7"/><rect x="110" y="20" width="30" height="30" rx="2" fill="#534AB7"/><rect x="20" y="110" width="30" height="30" rx="2" fill="#534AB7"/><rect x="75" y="10" width="6" height="6" fill="#534AB7"/><rect x="85" y="10" width="6" height="6" fill="#534AB7"/><rect x="75" y="20" width="6" height="6" fill="#534AB7"/><rect x="85" y="30" width="6" height="6" fill="#534AB7"/><rect x="75" y="40" width="6" height="6" fill="#534AB7"/><rect x="75" y="75" width="6" height="6" fill="#534AB7"/><rect x="85" y="85" width="6" height="6" fill="#534AB7"/><rect x="95" y="75" width="6" height="6" fill="#534AB7"/><rect x="75" y="100" width="6" height="6" fill="#534AB7"/><rect x="85" y="110" width="6" height="6" fill="#534AB7"/><rect x="95" y="100" width="6" height="6" fill="#534AB7"/><rect x="105" y="110" width="6" height="6" fill="#534AB7"/><rect x="115" y="100" width="6" height="6" fill="#534AB7"/><rect x="125" y="110" width="6" height="6" fill="#534AB7"/><rect x="135" y="100" width="6" height="6" fill="#534AB7"/><rect x="10" y="75" width="6" height="6" fill="#534AB7"/><rect x="20" y="85" width="6" height="6" fill="#534AB7"/><rect x="30" y="75" width="6" height="6" fill="#534AB7"/><rect x="40" y="85" width="6" height="6" fill="#534AB7"/><rect x="50" y="75" width="6" height="6" fill="#534AB7"/></svg>
+      </div>
+      <div style="font-size:12px;color:var(--nx-purple);font-weight:600;">Válido hoy · Renueva en 04:22:31</div>
+      <div style="font-size:11px;color:var(--text3);text-align:center;margin-top:4px;">Presenta en la ventanilla del comedor</div>
+      <div style="background:var(--nx-teal-l);border-radius:12px;padding:10px 14px;margin-top:12px;width:100%;"><div style="font-size:12px;font-weight:600;color:#085041;">Menú seleccionado</div><div style="font-size:12px;color:var(--nx-teal);margin-top:2px;">Pollo a la plancha — Bs. 12.00</div></div>
+      <div style="background:var(--nx-purple-l);border-radius:12px;padding:10px 14px;margin-top:8px;width:100%;display:flex;align-items:center;gap:10px;"><div style="flex:1;"><div style="font-size:12px;font-weight:600;color:#3C3489;">Notif. a padres al recoger</div><div style="font-size:11px;color:var(--nx-purple);margin-top:1px;">Activo · Automático (≤10 años)</div></div><div style="width:8px;height:8px;background:var(--nx-teal);border-radius:50%;"></div></div>
+    </div>
+  </div>
+  <div class="bn">
+    <button class="ni" onclick="G('p-home')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 9l7-6 7 6v8H13v-5H7v5H3V9z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Inicio</span></button>
+    <button class="ni active"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="6" height="6" rx="1" stroke="#534AB7" stroke-width="1.4" fill="none"/><rect x="11" y="3" width="6" height="6" rx="1" stroke="#534AB7" stroke-width="1.4" fill="none"/><rect x="3" y="11" width="6" height="6" rx="1" stroke="#534AB7" stroke-width="1.4" fill="none"/></svg><span class="nl" style="color:#534AB7;">QR</span></button>
+    <button class="ni" onclick="G('p-wallet')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="6" width="16" height="11" rx="2" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Billetera</span></button>
+    <button class="ni" onclick="G('p-consumo')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 14l4-5 3 3 3-4 4 6H4z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Consumo</span></button>
+    <button class="ni" onclick="G('p-orden')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="2" width="14" height="16" rx="2" stroke="#888" stroke-width="1.4" fill="none"/><path d="M7 7h6M7 10h6M7 13h4" stroke="#888" stroke-width="1.2" stroke-linecap="round"/><circle cx="14" cy="14" r="4" fill="#f4f5f9" stroke="#888" stroke-width="1.3"/><path d="M12.5 14l1 1 2-2" stroke="#888" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl">Orden</span></button>
+    <button class="ni" onclick="G('p-chat')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 5h12a1 1 0 011 1v7a1 1 0 01-1 1H7l-3 2V6a1 1 0 011-1z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">IA</span></button>
+    <button class="ni" onclick="G('p-config')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="#888" stroke-width="1.4" fill="none"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="#888" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl">Config.</span></button>
+  </div>
+</div>
+
+<!-- ========== MENÚ ========== -->
+<div class="pg" id="p-menu">
+  <div class="sb"><span class="st">9:41</span><div class="si"><span>●●●</span><span>82%</span></div></div>
+  <div class="page-hdr"><button class="back-btn" onclick="G('p-home')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></button><div><div class="page-title">Menú del comedor</div><div class="page-sub">Selección con 24 h de anticipación</div></div></div>
+  <div class="scr">
+    <div style="height:10px;"></div>
+    <div class="ab am"><div class="abi" style="background:var(--nx-amber);"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" fill="#fff" fill-opacity="0.3"/><path d="M6 3.5v3M6 8h.01" stroke="#633806" stroke-width="1.2" stroke-linecap="round"/></svg></div><div><div class="abt am">Elige tu menú para mañana</div><div class="abd am">Límite: hoy 20:00 — Alerta IA activa</div></div></div>
+    <div class="stl">Mañana — martes 8 de abril</div>
+    <div class="mkc" style="border:2px solid #7F77DD;">
+      <div class="mki" style="background:var(--nx-teal-l);"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="18" rx="10" ry="6" fill="#97C459"/><ellipse cx="16" cy="14" rx="7" ry="5" fill="#C0DD97"/><circle cx="16" cy="10" r="4" fill="#639922"/></svg></div>
+      <div><div style="background:var(--nx-purple-l);color:#534AB7;font-size:10px;padding:2px 7px;border-radius:20px;display:inline-block;margin-bottom:4px;">Seleccionado</div><div class="mkn">Sopa de fideos + segundo</div><div class="mkd">Sopa de pollo, arroz y jugo natural</div><div class="mkp">Bs. 14.00 · 650 kcal</div></div>
+    </div>
+    <div class="mkc" style="cursor:pointer;">
+      <div class="mki" style="background:var(--nx-amber-l);"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="8" y="12" width="16" height="12" rx="4" fill="#EF9F27"/><rect x="10" y="8" width="12" height="6" rx="3" fill="#FAC775"/></svg></div>
+      <div><div class="mkt" style="background:var(--nx-amber-l);color:#633806;">Opción B</div><div class="mkn">Tallarín rojo con pollo</div><div class="mkd">Pasta al tomate y ensalada</div><div class="mkp">Bs. 13.00 · 590 kcal</div></div>
+    </div>
+    <div class="stl" style="margin-top:4px;">Snacks del día</div>
+    <div class="skr">
+      <div class="sk"><div class="ski" style="background:var(--nx-amber-l);"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="16" rx="8" ry="6" fill="#EF9F27"/></svg></div><div class="skn">Empanada</div><div class="skp">Bs. 4.00</div></div>
+      <div class="sk"><div class="ski" style="background:var(--nx-green-l);"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="6" y="10" width="16" height="12" rx="3" fill="#97C459"/></svg></div><div class="skn">Sandwich</div><div class="skp">Bs. 5.50</div></div>
+      <div class="sk"><div class="ski" style="background:var(--nx-blue-l);"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="8" y="6" width="12" height="16" rx="3" fill="#85B7EB"/></svg></div><div class="skn">Agua</div><div class="skp">Bs. 2.50</div></div>
+      <div class="sk"><div class="ski" style="background:var(--nx-coral-l);"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="8" y="8" width="12" height="14" rx="2" fill="#F0997B"/></svg></div><div class="skn">Jugo</div><div class="skp">Bs. 3.50</div></div>
+    </div>
+    <div style="height:8px;"></div>
+  </div>
+  <div class="bn">
+    <button class="ni" onclick="G('p-home')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 9l7-6 7 6v8H13v-5H7v5H3V9z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Inicio</span></button>
+    <button class="ni active"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#534AB7" stroke-width="1.4" fill="none"/><path d="M7 8h6M7 11h4" stroke="#534AB7" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl" style="color:#534AB7;">Menú</span></button>
+    <button class="ni" onclick="G('p-wallet')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="6" width="16" height="11" rx="2" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Billetera</span></button>
+    <button class="ni" onclick="G('p-consumo')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 14l4-5 3 3 3-4 4 6H4z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Consumo</span></button>
+    <button class="ni" onclick="G('p-orden')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="2" width="14" height="16" rx="2" stroke="#888" stroke-width="1.4" fill="none"/><path d="M7 7h6M7 10h6M7 13h4" stroke="#888" stroke-width="1.2" stroke-linecap="round"/><circle cx="14" cy="14" r="4" fill="#f4f5f9" stroke="#888" stroke-width="1.3"/><path d="M12.5 14l1 1 2-2" stroke="#888" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl">Orden</span></button>
+    <button class="ni" onclick="G('p-chat')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 5h12a1 1 0 011 1v7a1 1 0 01-1 1H7l-3 2V6a1 1 0 011-1z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">IA</span></button>
+    <button class="ni" onclick="G('p-config')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="#888" stroke-width="1.4" fill="none"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="#888" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl">Config.</span></button>
+  </div>
+</div>
+
+<!-- ========== BILLETERA ========== -->
+<div class="pg" id="p-wallet">
+  <div class="sb"><span class="st">9:41</span><div class="si"><span>●●●</span><span>82%</span></div></div>
+  <div class="page-hdr"><button class="back-btn" onclick="G('p-home')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></button><div><div class="page-title">Billetera virtual</div><div class="page-sub">Nexus Pay · Gestión de crédito</div></div></div>
+  <div class="scr">
+    <div style="height:12px;"></div>
+    <div class="saldo-card" style="margin:0 14px 14px;">
+      <div class="saldo-lbl">Saldo actual</div>
+      <div class="saldo-amt"><span>Bs. </span>42.50</div>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <div style="background:rgba(255,255,255,0.07);border-radius:8px;padding:4px 8px;flex:1;text-align:center;"><div style="color:#AFA9EC;font-size:10px;">Este mes</div><div style="color:#fff;font-size:13px;font-weight:600;">Bs. 87.00</div></div>
+        <div style="background:rgba(255,255,255,0.07);border-radius:8px;padding:4px 8px;flex:1;text-align:center;"><div style="color:#AFA9EC;font-size:10px;">Último pago</div><div style="color:#fff;font-size:13px;font-weight:600;">Bs. 50.00</div></div>
+      </div>
+    </div>
+    <div class="stl">Cargar crédito</div>
+    <div class="wm" onclick="G('p-pay-qr')"><div class="wmii" style="background:var(--nx-purple-l);"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1" stroke="#534AB7" stroke-width="1.3" fill="none"/><rect x="11" y="2" width="7" height="7" rx="1" stroke="#534AB7" stroke-width="1.3" fill="none"/><rect x="2" y="11" width="7" height="7" rx="1" stroke="#534AB7" stroke-width="1.3" fill="none"/><rect x="3.5" y="3.5" width="4" height="4" rx="0.5" fill="#534AB7"/><rect x="12.5" y="3.5" width="4" height="4" rx="0.5" fill="#534AB7"/><rect x="3.5" y="12.5" width="4" height="4" rx="0.5" fill="#534AB7"/></svg></div><div><div class="wmt">Pago por QR</div><div class="wms">Escanea el QR del comprobante</div></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-left:auto;"><path d="M6 4l4 4-4 4" stroke="#bbb" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    <div class="wm" onclick="G('p-pay-card')"><div class="wmii" style="background:var(--nx-amber-l);"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="11" rx="2" stroke="#BA7517" stroke-width="1.3" fill="none"/><path d="M2 9h16" stroke="#BA7517" stroke-width="1.3"/><circle cx="14.5" cy="13" r="1.5" fill="#BA7517"/></svg></div><div><div class="wmt">Tarjeta débito / crédito</div><div class="wms">Visa, Mastercard · pago inmediato</div></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-left:auto;"><path d="M6 4l4 4-4 4" stroke="#bbb" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    <div class="wm" onclick="G('p-pay-tf')"><div class="wmii" style="background:var(--nx-teal-l);"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 10h14M13 6l4 4-4 4" stroke="#1D9E75" stroke-width="1.3" stroke-linecap="round"/></svg></div><div><div class="wmt">Transferencia de billetera</div><div class="wms">Nexus Pay o banco boliviano</div></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-left:auto;"><path d="M6 4l4 4-4 4" stroke="#bbb" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    <div class="wm" onclick="G('p-home')"><div class="wmii" style="background:var(--nx-coral-l);"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3v14M10 3l-3 3M10 3l3 3M5 17h10" stroke="#993C1D" stroke-width="1.3" stroke-linecap="round"/></svg></div><div><div class="wmt">Solicitar recarga a padres</div><div class="wms">Envía solicitud a la app familiar</div></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-left:auto;"><path d="M6 4l4 4-4 4" stroke="#bbb" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    <div class="stl" style="margin-top:6px;">Últimas transacciones</div>
+    <div class="hi"><div class="hii" style="background:var(--nx-teal-l);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="#1D9E75" stroke-width="1.3" fill="none"/><path d="M3 14c0-2.8 2.2-5 5-5s5 2.2 5 5" stroke="#1D9E75" stroke-width="1.3" fill="none"/></svg></div><div><div class="hitt">Almuerzo — Pollo a la plancha</div><div class="hid">Hoy · 11:45</div></div><div class="hia neg">-Bs. 12.00</div></div>
+    <div class="hi"><div class="hii" style="background:var(--nx-green-l);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/></svg></div><div><div class="hitt">Recarga — Papá (Nexus Pay)</div><div class="hid">Ayer · 19:12</div></div><div class="hia pos">+Bs. 50.00</div></div>
+    <div class="hi"><div class="hii" style="background:var(--nx-amber-l);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="5" width="10" height="7" rx="1.5" stroke="#BA7517" stroke-width="1.3" fill="none"/></svg></div><div><div class="hitt">Snack — Empanada</div><div class="hid">Ayer · 10:20</div></div><div class="hia neg">-Bs. 4.00</div></div>
+    <div style="height:8px;"></div>
+  </div>
+  <div class="bn">
+    <button class="ni" onclick="G('p-home')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 9l7-6 7 6v8H13v-5H7v5H3V9z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Inicio</span></button>
+    <button class="ni" onclick="G('p-menu')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Menú</span></button>
+    <button class="ni active"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="6" width="16" height="11" rx="2" stroke="#534AB7" stroke-width="1.4" fill="none"/><path d="M2 9h16" stroke="#534AB7" stroke-width="1.4"/><circle cx="15" cy="13.5" r="1.5" fill="#534AB7"/></svg><span class="nl" style="color:#534AB7;">Billetera</span></button>
+    <button class="ni" onclick="G('p-consumo')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 14l4-5 3 3 3-4 4 6H4z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Consumo</span></button>
+    <button class="ni" onclick="G('p-orden')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="2" width="14" height="16" rx="2" stroke="#888" stroke-width="1.4" fill="none"/><path d="M7 7h6M7 10h6M7 13h4" stroke="#888" stroke-width="1.2" stroke-linecap="round"/><circle cx="14" cy="14" r="4" fill="#f4f5f9" stroke="#888" stroke-width="1.3"/><path d="M12.5 14l1 1 2-2" stroke="#888" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl">Orden</span></button>
+    <button class="ni" onclick="G('p-chat')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 5h12a1 1 0 011 1v7a1 1 0 01-1 1H7l-3 2V6a1 1 0 011-1z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">IA</span></button>
+    <button class="ni" onclick="G('p-config')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="#888" stroke-width="1.4" fill="none"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="#888" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl">Config.</span></button>
+  </div>
+</div>
+
+<!-- ========== PAY QR ========== -->
+<div class="pg" id="p-pay-qr">
+  <div class="sb"><span class="st">9:41</span><div class="si"><span>82%</span></div></div>
+  <div class="page-hdr"><button class="back-btn" onclick="G('p-wallet')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></button><div><div class="page-title">Recargar con QR</div><div class="page-sub">Nexus Pay · Pago instantáneo</div></div></div>
+  <div class="scr">
+    <div style="display:flex;flex-direction:column;align-items:center;padding:20px 14px;">
+      <div style="background:var(--nx-purple-l);border-radius:16px;width:200px;height:200px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;border:2px dashed var(--nx-purple);"><div style="text-align:center;"><svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="4" y="4" width="17" height="17" rx="2" stroke="#534AB7" stroke-width="2" fill="none"/><rect x="27" y="4" width="17" height="17" rx="2" stroke="#534AB7" stroke-width="2" fill="none"/><rect x="4" y="27" width="17" height="17" rx="2" stroke="#534AB7" stroke-width="2" fill="none"/><rect x="8" y="8" width="9" height="9" rx="1" fill="#534AB7"/><rect x="31" y="8" width="9" height="9" rx="1" fill="#534AB7"/><rect x="8" y="31" width="9" height="9" rx="1" fill="#534AB7"/><path d="M27 27h6v6h-6zM33 33h6v6h-6zM27 39h6v4h-6z" fill="#534AB7"/></svg><div style="font-size:12px;color:var(--nx-purple);margin-top:8px;font-weight:500;">Apunta al QR del<br>comprobante</div></div></div>
+      <div style="font-size:12px;color:var(--text3);text-align:center;margin-bottom:16px;">Escanea el código QR de tu comprobante de pago</div>
+      <div style="width:100%;margin-bottom:10px;"><div style="font-size:12px;color:var(--text2);margin-bottom:4px;">Monto a cargar (Bs.)</div><input style="width:100%;background:#fff;border:0.5px solid #ccc;border-radius:10px;padding:10px 12px;font-size:14px;color:var(--text);font-family:var(--font);" type="number" placeholder="Ej: 50.00" value="50"/></div>
+      <button class="btn-p" onclick="G('p-wallet')" style="width:100%;margin:6px 0 6px;">Confirmar recarga por QR</button>
+      <button class="btn-o" onclick="G('p-wallet')" style="width:100%;margin:0;">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PAY CARD ========== -->
+<div class="pg" id="p-pay-card">
+  <div class="sb"><span class="st">9:41</span><div class="si"><span>82%</span></div></div>
+  <div class="page-hdr"><button class="back-btn" onclick="G('p-wallet')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></button><div><div class="page-title">Tarjeta débito / crédito</div><div class="page-sub">Visa · Mastercard · SSL 256-bit</div></div></div>
+  <div class="scr">
+    <div style="padding:16px 14px;">
+      <div style="background:#1a1a3e;border-radius:16px;padding:18px;margin-bottom:16px;"><div style="color:#AFA9EC;font-size:11px;margin-bottom:8px;">Nexus Pay · Tarjeta registrada</div><div style="color:#fff;font-size:18px;font-weight:600;letter-spacing:3px;">•••• •••• •••• 4821</div><div style="display:flex;justify-content:space-between;margin-top:10px;"><div><div style="color:#AFA9EC;font-size:10px;">Titular</div><div style="color:#fff;font-size:12px;">Carlos Mamani</div></div><div><div style="color:#AFA9EC;font-size:10px;">Vence</div><div style="color:#fff;font-size:12px;">08/27</div></div><div style="background:var(--nx-purple);border-radius:6px;padding:4px 10px;align-self:center;"><span style="color:#fff;font-size:12px;font-weight:600;">VISA</span></div></div></div>
+      <div class="ifl">Número de tarjeta</div><input class="iff" type="text" placeholder="0000 0000 0000 0000"/>
+      <div style="display:flex;gap:0;">
+        <div style="flex:1;"><div class="ifl">Vencimiento</div><input style="width:calc(100% - 20px);background:#fff;border:0.5px solid #ccc;border-radius:10px;padding:10px 12px;font-size:14px;color:var(--text);margin:0 14px 10px 14px;display:block;font-family:var(--font);" type="text" placeholder="MM/AA"/></div>
+        <div style="flex:1;"><div class="ifl">CVV</div><input style="width:calc(100% - 20px);background:#fff;border:0.5px solid #ccc;border-radius:10px;padding:10px 12px;font-size:14px;color:var(--text);margin:0 14px 10px 6px;display:block;font-family:var(--font);" type="text" placeholder="•••"/></div>
+      </div>
+      <div class="ifl">Monto a cargar (Bs.)</div><input class="iff" type="number" placeholder="Ej: 100.00"/>
+      <button class="btn-p" onclick="G('p-wallet')">Pagar con tarjeta</button>
+      <button class="btn-o" onclick="G('p-wallet')">Cancelar</button>
+      <div style="text-align:center;margin-top:10px;font-size:10px;color:var(--text3);">Protegido con SSL 256-bit · Nexus Infinity Corp.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PAY TRANSFER ========== -->
+<div class="pg" id="p-pay-tf">
+  <div class="sb"><span class="st">9:41</span><div class="si"><span>82%</span></div></div>
+  <div class="page-hdr"><button class="back-btn" onclick="G('p-wallet')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></button><div><div class="page-title">Transferencia</div><div class="page-sub">Nexus Pay · otra cuenta o banco</div></div></div>
+  <div class="scr">
+    <div style="padding:16px 0;">
+      <div class="ifl">Cuenta Nexus Pay o CI del titular</div><input class="iff" placeholder="Ej: NXP-00482 o 12345678"/>
+      <div class="ifl">Banco de origen</div>
+      <select class="ifsel"><option>Nexus Pay (interno)</option><option>Banco BCP Bolivia</option><option>Banco Mercantil Santa Cruz</option><option>Banco Nacional de Bolivia</option><option>Otro banco</option></select>
+      <div class="ifl">Monto a transferir (Bs.)</div><input class="iff" type="number" placeholder="Ej: 80.00"/>
+      <div class="ifl">Referencia / N° comprobante</div><input class="iff" placeholder="Opcional — para verificación"/>
+      <button class="btn-p" onclick="G('p-wallet')">Confirmar transferencia</button>
+      <button class="btn-o" onclick="G('p-wallet')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CONSUMO ========== -->
+<div class="pg" id="p-consumo">
+  <div class="sb"><span class="st">9:41</span><div class="si"><span>●●●</span><span>82%</span></div></div>
+  <div class="page-hdr"><button class="back-btn" onclick="G('p-home')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></button><div style="flex:1;"><div class="page-title">Detalle de consumo</div><div class="page-sub">Carlos Mamani · ID-20847</div></div><button onclick="G('p-recibo-sel')" style="background:var(--nx-purple);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:11px;cursor:pointer;flex-shrink:0;font-family:var(--font);font-weight:500;">Emitir recibo</button></div>
+  <div class="tb"><button class="tbb active" id="tab-dia" onclick="ST('dia')">Día</button><button class="tbb" id="tab-semana" onclick="ST('semana')">Semana</button><button class="tbb" id="tab-mes" onclick="ST('mes')">Mes</button></div>
+
+  <div id="ct-dia" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;display:flex;flex-direction:column;">
+    <div style="height:10px;"></div>
+    <div class="day-nav">
+      <button class="day-btn" onclick="CD(-1)">← Ant.</button>
+      <span class="day-lbl" id="day-lbl">Lunes 7 de abril</span>
+      <button class="day-btn" onclick="CD(1)">Sig. →</button>
+    </div>
+    <div class="mg"><div class="mca"><div class="mcv">Bs. 15.50</div><div class="mcl">Total</div></div><div class="mca"><div class="mcv" style="color:var(--nx-teal);">630</div><div class="mcl">Kcal</div></div><div class="mca"><div class="mcv" style="color:var(--nx-amber);">2</div><div class="mcl">Ítems</div></div></div>
+    <div class="stl">Detalle del día</div>
+    <div class="hi"><div class="hii" style="background:var(--nx-teal-l);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#1D9E75" stroke-width="1.3" fill="none"/><path d="M5 8.5c1-1.5 5-1.5 6 0" stroke="#1D9E75" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cx="6" cy="6.5" r="0.8" fill="#1D9E75"/><circle cx="10" cy="6.5" r="0.8" fill="#1D9E75"/></svg></div><div><div class="hitt">Almuerzo — Pollo a la plancha</div><div class="hid">11:47 · 580 kcal · <span class="bp2 bpg">Almuerzo</span></div></div><div class="hia neg">-Bs. 12.00</div></div>
+    <div class="hi"><div class="hii" style="background:var(--nx-amber-l);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><ellipse cx="8" cy="9" rx="5" ry="4" fill="#EF9F27" opacity="0.5"/><ellipse cx="8" cy="7" rx="3.5" ry="3" fill="#EF9F27"/></svg></div><div><div class="hitt">Snack — Empanada de jamón</div><div class="hid">10:15 · 250 kcal · <span class="bp2 bpa">Snack</span></div></div><div class="hia neg">-Bs. 4.00</div></div>
+    <div class="stl" style="margin-top:4px;">Nutricional</div>
+    <div class="nutri"><div class="nc"><div class="nv" style="color:var(--nx-red);">630</div><div class="nll">Kcal</div></div><div class="nc"><div class="nv" style="color:var(--nx-teal);">42g</div><div class="nll">Proteína</div></div><div class="nc"><div class="nv" style="color:var(--nx-amber);">78g</div><div class="nll">Carb.</div></div><div class="nc"><div class="nv" style="color:var(--nx-purple);">18g</div><div class="nll">Grasas</div></div></div>
+    <div class="ab pu" style="margin:0 14px 8px;"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;"><polygon points="7,1 13,4 13,10 7,13 1,10 1,4" fill="none" stroke="#534AB7" stroke-width="1.2"/><circle cx="7" cy="7" r="2" fill="#534AB7"/></svg><div style="font-size:11px;color:#3C3489;line-height:1.5;">Nexus IA: Buena proteína hoy. Considera más verduras mañana para equilibrar tu dieta.</div></div>
+  </div>
+
+  <div id="ct-semana" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;display:none;flex-direction:column;">
+    <div style="height:10px;"></div>
+    <div class="day-nav"><button class="day-btn">← Ant.</button><span class="day-lbl">31 mar – 6 abr</span><button class="day-btn">Sig. →</button></div>
+    <div class="mg"><div class="mca"><div class="mcv">Bs. 89</div><div class="mcl">Semana</div></div><div class="mca"><div class="mcv" style="color:var(--nx-teal);">5/5</div><div class="mcl">Asistencias</div></div><div class="mca"><div class="mcv" style="color:var(--nx-amber);">3200</div><div class="mcl">Kcal</div></div></div>
+    <div class="brs-wrap"><div class="brs-title">Gasto diario (Bs.)</div><div class="brs"><div class="bc"><div class="bv">18</div><div class="br" style="height:55px;background:var(--nx-purple-l);border:1.5px solid #7F77DD;"></div><div class="bl">Lun</div></div><div class="bc"><div class="bv">12</div><div class="br" style="height:37px;background:var(--nx-purple-l);border:1.5px solid #7F77DD;"></div><div class="bl">Mar</div></div><div class="bc"><div class="bv">20</div><div class="br" style="height:62px;background:var(--nx-purple);border:1.5px solid #3C3489;"></div><div class="bl">Mié</div></div><div class="bc"><div class="bv">15</div><div class="br" style="height:46px;background:var(--nx-purple-l);border:1.5px solid #7F77DD;"></div><div class="bl">Jue</div></div><div class="bc"><div class="bv">16</div><div class="br" style="height:49px;background:var(--nx-purple-l);border:1.5px solid #7F77DD;"></div><div class="bl">Vie</div></div><div class="bc"><div class="bv">8</div><div class="br" style="height:24px;background:#F1EFE8;border:1.5px solid #B4B2A9;"></div><div class="bl">Sáb</div></div><div class="bc"><div class="bv">0</div><div class="br" style="height:4px;background:#F1EFE8;border:1.5px solid #D3D1C7;"></div><div class="bl">Dom</div></div></div></div>
+    <div class="stl">Desglose por día</div>
+    <div class="wd"><div class="wdh" onclick="TD('wd-l')"><div><div class="wdd">Lunes 31/03</div><div style="font-size:10px;color:var(--text3);">2 ítems · 680 kcal</div></div><div class="wdt">Bs. 18.00 ▾</div></div><div id="wd-l" class="wdi"><div class="wdir"><span class="wdin">Almuerzo — Sopa + segundo</span><span class="wdip">Bs. 14.00</span></div><div class="wdir"><span class="wdin">Snack — Yogur</span><span class="wdip">Bs. 4.00</span></div></div></div>
+    <div class="wd"><div class="wdh" onclick="TD('wd-m')"><div><div class="wdd">Martes 01/04</div><div style="font-size:10px;color:var(--text3);">1 ítem</div></div><div class="wdt">Bs. 12.00 ▾</div></div><div id="wd-m" class="wdi" style="display:none;"><div class="wdir"><span class="wdin">Almuerzo — Pollo a la plancha</span><span class="wdip">Bs. 12.00</span></div></div></div>
+    <div class="wd"><div class="wdh" onclick="TD('wd-mi')"><div><div class="wdd">Miércoles 02/04</div><div style="font-size:10px;color:var(--text3);">3 ítems · 820 kcal</div></div><div class="wdt" style="color:var(--nx-red);">Bs. 20.00 ▾</div></div><div id="wd-mi" class="wdi" style="display:none;"><div class="wdir"><span class="wdin">Almuerzo — Tallarín rojo</span><span class="wdip">Bs. 13.00</span></div><div class="wdir"><span class="wdin">Snack — Sandwich</span><span class="wdip">Bs. 5.50</span></div><div class="wdir"><span class="wdin">Jugo natural</span><span class="wdip">Bs. 1.50</span></div></div></div>
+    <div class="wd"><div class="wdh" onclick="TD('wd-j')"><div><div class="wdd">Jueves 03/04</div><div style="font-size:10px;color:var(--text3);">2 ítems</div></div><div class="wdt">Bs. 15.00 ▾</div></div><div id="wd-j" class="wdi" style="display:none;"><div class="wdir"><span class="wdin">Almuerzo — Arroz con pollo</span><span class="wdip">Bs. 12.00</span></div><div class="wdir"><span class="wdin">Empanada</span><span class="wdip">Bs. 3.00</span></div></div></div>
+    <div class="wd"><div class="wdh" onclick="TD('wd-v')"><div><div class="wdd">Viernes 04/04</div><div style="font-size:10px;color:var(--text3);">2 ítems</div></div><div class="wdt">Bs. 16.00 ▾</div></div><div id="wd-v" class="wdi" style="display:none;"><div class="wdir"><span class="wdin">Almuerzo — Sopa de fideos</span><span class="wdip">Bs. 12.00</span></div><div class="wdir"><span class="wdin">Agua con gas</span><span class="wdip">Bs. 4.00</span></div></div></div>
+    <div class="ab pu" style="margin:8px 14px;"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;"><polygon points="7,1 13,4 13,10 7,13 1,10 1,4" fill="none" stroke="#534AB7" stroke-width="1.2"/><circle cx="7" cy="7" r="2" fill="#534AB7"/></svg><div style="font-size:11px;color:#3C3489;">Semana completa. El miércoles fue el día de mayor gasto (Bs. 20). Snacks = 22% del total.</div></div>
+  </div>
+
+  <div id="ct-mes" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;display:none;flex-direction:column;">
+    <div style="height:10px;"></div>
+    <div class="day-nav"><button class="day-btn">← Mar.</button><span class="day-lbl">Abril 2025</span><button class="day-btn">May. →</button></div>
+    <div class="mg"><div class="mca"><div class="mcv">Bs. 244</div><div class="mcl">Total mes</div></div><div class="mca"><div class="mcv" style="color:var(--nx-teal);">18/20</div><div class="mcl">Asistencias</div></div><div class="mca"><div class="mcv" style="color:var(--nx-red);">2</div><div class="mcl">Ausencias</div></div></div>
+    <div class="brs-wrap"><div class="brs-title">Gasto semanal — Abril (Bs.)</div><div class="brs"><div class="bc"><div class="bv">52</div><div class="br" style="height:41px;background:var(--nx-purple-l);border:1.5px solid #7F77DD;"></div><div class="bl">Sem1</div></div><div class="bc"><div class="bv">68</div><div class="br" style="height:54px;background:var(--nx-purple);border:1.5px solid #3C3489;"></div><div class="bl">Sem2</div></div><div class="bc"><div class="bv">61</div><div class="br" style="height:48px;background:var(--nx-purple-l);border:1.5px solid #7F77DD;"></div><div class="bl">Sem3</div></div><div class="bc"><div class="bv">64</div><div class="br" style="height:51px;background:var(--nx-purple-l);border:1.5px solid #7F77DD;"></div><div class="bl">Sem4</div></div></div></div>
+    <div style="padding:0 14px 12px;"><div class="pie-card"><svg width="80" height="80" viewBox="0 0 80 80" style="flex-shrink:0;"><circle cx="40" cy="40" r="32" fill="none" stroke="#EEEDFE" stroke-width="14"/><circle cx="40" cy="40" r="32" fill="none" stroke="#534AB7" stroke-width="14" stroke-dasharray="127 74" stroke-dashoffset="0" transform="rotate(-90 40 40)"/><circle cx="40" cy="40" r="32" fill="none" stroke="#EF9F27" stroke-width="14" stroke-dasharray="44 157" stroke-dashoffset="-127" transform="rotate(-90 40 40)"/><circle cx="40" cy="40" r="32" fill="none" stroke="#1D9E75" stroke-width="14" stroke-dasharray="30 171" stroke-dashoffset="-171" transform="rotate(-90 40 40)"/><circle cx="40" cy="40" r="26" fill="#f4f5f9"/><text x="40" y="37" text-anchor="middle" font-size="9" fill="#534AB7">Bs.</text><text x="40" y="48" text-anchor="middle" font-size="11" fill="#534AB7" font-weight="500">244</text></svg><div class="leg"><div class="lr"><div class="ld" style="background:var(--nx-purple);"></div><div class="ll">Almuerzos</div><div class="lv">Bs.196</div></div><div class="lr"><div class="ld" style="background:var(--nx-amber);"></div><div class="ll">Snacks</div><div class="lv">Bs.36</div></div><div class="lr"><div class="ld" style="background:var(--nx-teal);"></div><div class="ll">Bebidas</div><div class="lv">Bs.12</div></div><div class="lr"><div class="ld" style="background:#EEEDFE;border:1px solid #ccc;"></div><div class="ll">Saldo</div><div class="lv" style="color:var(--nx-purple);">Bs.42</div></div></div></div></div>
+    <div class="ab gr" style="margin:0 14px 8px;"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;"><polygon points="7,1 13,4 13,10 7,13 1,10 1,4" fill="none" stroke="#1D9E75" stroke-width="1.2"/><circle cx="7" cy="7" r="2" fill="#1D9E75"/></svg><div style="font-size:11px;color:#085041;">90% asistencia. Promedio Bs. 13.58/día. Almuerzos = 80% del gasto mensual.</div></div>
+  </div>
+
+  <div class="bn">
+    <button class="ni" onclick="G('p-home')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 9l7-6 7 6v8H13v-5H7v5H3V9z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Inicio</span></button>
+    <button class="ni" onclick="G('p-menu')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Menú</span></button>
+    <button class="ni" onclick="G('p-wallet')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="6" width="16" height="11" rx="2" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Billetera</span></button>
+    <button class="ni active"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 14l4-5 3 3 3-4 4 6H4z" stroke="#534AB7" stroke-width="1.4" fill="none" stroke-linejoin="round"/></svg><span class="nl" style="color:#534AB7;">Consumo</span></button>
+    <button class="ni" onclick="G('p-orden')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="2" width="14" height="16" rx="2" stroke="#888" stroke-width="1.4" fill="none"/><path d="M7 7h6M7 10h6M7 13h4" stroke="#888" stroke-width="1.2" stroke-linecap="round"/><circle cx="14" cy="14" r="4" fill="#f4f5f9" stroke="#888" stroke-width="1.3"/><path d="M12.5 14l1 1 2-2" stroke="#888" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl">Orden</span></button>
+    <button class="ni" onclick="G('p-chat')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 5h12a1 1 0 011 1v7a1 1 0 01-1 1H7l-3 2V6a1 1 0 011-1z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">IA</span></button>
+    <button class="ni" onclick="G('p-config')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="#888" stroke-width="1.4" fill="none"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="#888" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl">Config.</span></button>
+  </div>
+</div>
+
+<!-- ========== RECIBO SELECTOR ========== -->
+<div class="pg" id="p-recibo-sel">
+  <div class="sb"><span class="st">9:41</span><div class="si"><span>82%</span></div></div>
+  <div class="page-hdr"><button class="back-btn" onclick="G('p-consumo')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></button><div><div class="page-title">Emitir recibo</div><div class="page-sub">Elige el período</div></div></div>
+  <div class="scr">
+    <div style="height:12px;"></div>
+    <div style="padding:0 14px;">
+      <div style="font-size:12px;color:var(--text3);margin-bottom:12px;">Selecciona el tipo de recibo:</div>
+      <div class="rec-opt" onclick="G('p-rec-dia')"><div style="width:44px;height:44px;background:var(--nx-purple-l);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="16" height="16" rx="3" stroke="#534AB7" stroke-width="1.4" fill="none"/><path d="M7 8h8M7 11h8M7 14h5" stroke="#534AB7" stroke-width="1.2" stroke-linecap="round"/></svg></div><div style="flex:1;"><div style="font-size:13px;font-weight:600;color:var(--text);">Recibo del día</div><div style="font-size:11px;color:var(--text3);margin-top:2px;">Detalle de una fecha específica</div></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="#bbb" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <div class="rec-opt" onclick="G('p-rec-sem')"><div style="width:44px;height:44px;background:var(--nx-teal-l);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="16" height="16" rx="3" stroke="#1D9E75" stroke-width="1.4" fill="none"/><path d="M7 7h8M7 10h5M7 13h8" stroke="#1D9E75" stroke-width="1.2" stroke-linecap="round"/></svg></div><div style="flex:1;"><div style="font-size:13px;font-weight:600;color:var(--text);">Recibo semanal</div><div style="font-size:11px;color:var(--text3);margin-top:2px;">Resumen con desglose diario</div></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="#bbb" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <div class="rec-opt featured" onclick="G('p-rec-mes')"><div style="width:44px;height:44px;background:var(--nx-purple);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="16" height="16" rx="3" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M7 8h8M7 11h8M7 14h5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><path d="M3 6h16" stroke="#fff" stroke-width="1.2"/></svg></div><div style="flex:1;"><div style="background:var(--nx-purple-l);color:#3C3489;font-size:10px;padding:2px 8px;border-radius:20px;display:inline-block;margin-bottom:4px;">Más completo</div><div style="font-size:13px;font-weight:600;color:var(--text);">Recibo mensual</div><div style="font-size:11px;color:var(--text3);margin-top:2px;">Con nutricional, recargas y estadísticas</div></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="#bbb" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    </div>
+    <div style="background:#f4f5f9;border-radius:14px;margin:12px 14px 0;padding:12px;">
+      <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px;">Enviar recibo a:</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--nx-purple);width:16px;height:16px;"/> Email papá — jmamani@gmail.com</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--nx-purple);width:16px;height:16px;"/> Email mamá — rquispe@hotmail.com</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);cursor:pointer;"><input type="checkbox" style="accent-color:var(--nx-purple);width:16px;height:16px;"/> Descargar PDF en dispositivo</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== RECIBO DÍA ========== -->
+<div class="pg" id="p-rec-dia" style="background:#fff;">
+  <div class="sb" style="background:#0d0d2b;"><span class="st">9:41</span><div class="si"><span style="color:#fff;">82%</span></div></div>
+  <div class="rh"><div class="rlr"><div style="width:24px;height:24px;background:var(--nx-purple);border-radius:6px;display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 16 16" fill="none" width="14" height="14"><polygon points="8,1 15,4.5 15,11.5 8,15 1,11.5 1,4.5" fill="none" stroke="#AFA9EC" stroke-width="1"/><polygon points="8,4 12,6.5 12,9.5 8,12 4,9.5 4,6.5" fill="#AFA9EC"/></svg></div><span style="color:#fff;font-size:14px;font-weight:600;">Nexus Infinity Corporation</span></div><div style="color:#AFA9EC;font-size:10px;text-align:center;margin-top:2px;">Comedor Educativo Inteligente · Recibo oficial</div></div>
+  <div class="scr">
+    <div class="rbody">
+      <div style="text-align:center;margin-bottom:12px;"><div style="font-size:15px;font-weight:600;color:var(--text);">Recibo de consumo diario</div><div style="font-size:11px;color:var(--text3);margin-top:2px;">N° REC-2025-04-07-20847</div></div>
+      <div style="background:#f4f5f9;border-radius:10px;padding:10px;margin-bottom:10px;">
+        <div class="rr"><span class="rl">Estudiante</span><span class="rv">Carlos Mamani</span></div>
+        <div class="rr"><span class="rl">Grado</span><span class="rv">7° Grado B · ID-20847</span></div>
+        <div class="rr" style="margin-bottom:0;"><span class="rl">Fecha</span><span class="rv">Lunes 7 de abril, 2025</span></div>
+      </div>
+      <div class="dd"></div>
+      <div class="rlabel">Ítems consumidos</div>
+      <div class="rr"><span class="rl">Almuerzo — Pollo a la plancha</span><span class="rv">Bs. 12.00</span></div>
+      <div style="font-size:10px;color:#aaa;margin-top:-4px;margin-bottom:6px;">11:47 · 580 kcal · Comedor principal</div>
+      <div class="rr"><span class="rl">Snack — Empanada de jamón</span><span class="rv">Bs. 4.00</span></div>
+      <div style="font-size:10px;color:#aaa;margin-top:-4px;margin-bottom:6px;">10:15 · 250 kcal · Cafetería</div>
+      <div class="dd"></div>
+      <div class="rr"><span class="rl">Subtotal almuerzos</span><span class="rv">Bs. 12.00</span></div>
+      <div class="rr"><span class="rl">Subtotal snacks</span><span class="rv">Bs. 4.00</span></div>
+      <div class="dd"></div>
+      <div class="rr"><span style="font-size:14px;font-weight:600;color:var(--text);">Total descontado</span><span style="font-size:15px;font-weight:600;color:var(--nx-purple);">Bs. 16.00</span></div>
+      <div class="rr"><span class="rl">Saldo anterior</span><span class="rv">Bs. 58.50</span></div>
+      <div class="rr" style="margin-bottom:0;"><span class="rl">Saldo actual</span><span class="rv" style="color:var(--nx-teal);">Bs. 42.50</span></div>
+      <div class="dd"></div>
+      <div class="rlabel">Nutricional</div>
+      <div class="rr"><span class="rl">Calorías</span><span class="rv">830 kcal</span></div>
+      <div class="rr"><span class="rl">Proteínas</span><span class="rv">42 g</span></div>
+      <div class="rr" style="margin-bottom:0;"><span class="rl">Evaluación IA</span><span class="rv" style="color:var(--nx-teal);">Saludable</span></div>
+      <div class="dd"></div>
+      <div style="text-align:center;"><div style="display:flex;justify-content:center;margin-bottom:6px;"><svg width="50" height="16" viewBox="0 0 50 16"><rect x="0" y="3" width="2" height="13" fill="#534AB7"/><rect x="3" y="0" width="1" height="16" fill="#534AB7"/><rect x="5" y="5" width="2" height="11" fill="#534AB7"/><rect x="8" y="1" width="1" height="15" fill="#534AB7"/><rect x="10" y="4" width="2" height="12" fill="#534AB7"/><rect x="13" y="2" width="1" height="14" fill="#534AB7"/><rect x="15" y="6" width="2" height="10" fill="#534AB7"/><rect x="18" y="0" width="1" height="16" fill="#534AB7"/><rect x="20" y="4" width="2" height="12" fill="#534AB7"/><rect x="23" y="2" width="1" height="14" fill="#534AB7"/><rect x="25" y="0" width="2" height="16" fill="#534AB7"/><rect x="28" y="3" width="1" height="13" fill="#534AB7"/><rect x="30" y="1" width="2" height="15" fill="#534AB7"/><rect x="33" y="5" width="1" height="11" fill="#534AB7"/><rect x="35" y="0" width="2" height="16" fill="#534AB7"/><rect x="38" y="4" width="1" height="12" fill="#534AB7"/><rect x="40" y="2" width="2" height="14" fill="#534AB7"/><rect x="43" y="0" width="1" height="16" fill="#534AB7"/><rect x="45" y="5" width="2" height="11" fill="#534AB7"/><rect x="48" y="2" width="2" height="14" fill="#534AB7"/></svg></div><div style="font-size:10px;color:#aaa;">REC-2025-04-07-20847 · Nexus Infinity Corp. · Bolivia</div></div>
+    </div>
+  </div>
+  <button class="btn-p" onclick="G('p-recibo-sel')">Compartir / Descargar PDF</button>
+  <button class="btn-o" onclick="G('p-consumo')">Volver al consumo</button>
+</div>
+
+<!-- ========== RECIBO SEMANA ========== -->
+<div class="pg" id="p-rec-sem" style="background:#fff;">
+  <div class="sb" style="background:#0d0d2b;"><span class="st">9:41</span><div class="si"><span style="color:#fff;">82%</span></div></div>
+  <div class="rh"><div class="rlr"><div style="width:24px;height:24px;background:var(--nx-purple);border-radius:6px;display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 16 16" fill="none" width="14" height="14"><polygon points="8,1 15,4.5 15,11.5 8,15 1,11.5 1,4.5" fill="none" stroke="#AFA9EC" stroke-width="1"/><polygon points="8,4 12,6.5 12,9.5 8,12 4,9.5 4,6.5" fill="#AFA9EC"/></svg></div><span style="color:#fff;font-size:14px;font-weight:600;">Nexus Infinity Corporation</span></div><div style="color:#AFA9EC;font-size:10px;text-align:center;margin-top:2px;">Recibo semanal · Comedor Educativo</div></div>
+  <div class="scr">
+    <div class="rbody">
+      <div style="text-align:center;margin-bottom:12px;"><div style="font-size:15px;font-weight:600;color:var(--text);">Recibo semanal de consumo</div><div style="font-size:11px;color:var(--text3);margin-top:2px;">N° REC-SEM-2025-14-20847</div></div>
+      <div style="background:#f4f5f9;border-radius:10px;padding:10px;margin-bottom:10px;"><div class="rr"><span class="rl">Estudiante</span><span class="rv">Carlos Mamani</span></div><div class="rr" style="margin-bottom:0;"><span class="rl">Período</span><span class="rv">31 mar – 6 abr 2025</span></div></div>
+      <div class="dd"></div>
+      <div class="rlabel">Desglose diario</div>
+      <div class="rr"><span class="rl">Lunes 31/03 — 2 ítems</span><span class="rv">Bs. 18.00</span></div>
+      <div class="rr"><span class="rl">Martes 01/04 — 1 ítem</span><span class="rv">Bs. 12.00</span></div>
+      <div class="rr"><span class="rl">Miércoles 02/04 — 3 ítems</span><span class="rv">Bs. 20.00</span></div>
+      <div class="rr"><span class="rl">Jueves 03/04 — 2 ítems</span><span class="rv">Bs. 15.00</span></div>
+      <div class="rr"><span class="rl">Viernes 04/04 — 2 ítems</span><span class="rv">Bs. 16.00</span></div>
+      <div class="rr" style="margin-bottom:0;"><span class="rl">Sábado 05/04 — 1 ítem</span><span class="rv">Bs. 8.00</span></div>
+      <div class="dd"></div>
+      <div class="rr"><span class="rl">Total almuerzos</span><span class="rv">Bs. 69.00</span></div>
+      <div class="rr"><span class="rl">Total snacks</span><span class="rv">Bs. 20.00</span></div>
+      <div class="dd"></div>
+      <div class="rr"><span style="font-size:14px;font-weight:600;color:var(--text);">Total semana</span><span style="font-size:15px;font-weight:600;color:var(--nx-purple);">Bs. 89.00</span></div>
+      <div class="rr"><span class="rl">Días asistidos</span><span class="rv" style="color:var(--nx-teal);">5/5 días</span></div>
+      <div class="rr" style="margin-bottom:0;"><span class="rl">Promedio diario</span><span class="rv">Bs. 14.83</span></div>
+      <div class="dd"></div>
+      <div class="rr"><span class="rl">Kcal promedio/día</span><span class="rv">640 kcal</span></div>
+      <div class="rr" style="margin-bottom:0;"><span class="rl">Evaluación IA</span><span class="rv" style="color:var(--nx-teal);">Saludable</span></div>
+      <div class="dd"></div>
+      <div style="text-align:center;font-size:10px;color:#aaa;">REC-SEM-2025-14-20847 · Nexus Infinity Corp. · Bolivia</div>
+    </div>
+  </div>
+  <button class="btn-p" onclick="G('p-recibo-sel')">Compartir / Descargar PDF</button>
+  <button class="btn-o" onclick="G('p-consumo')">Volver al consumo</button>
+</div>
+
+<!-- ========== RECIBO MES ========== -->
+<div class="pg" id="p-rec-mes" style="background:#fff;">
+  <div class="sb" style="background:#0d0d2b;"><span class="st">9:41</span><div class="si"><span style="color:#fff;">82%</span></div></div>
+  <div class="rh"><div class="rlr"><div style="width:24px;height:24px;background:var(--nx-purple);border-radius:6px;display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 16 16" fill="none" width="14" height="14"><polygon points="8,1 15,4.5 15,11.5 8,15 1,11.5 1,4.5" fill="none" stroke="#AFA9EC" stroke-width="1"/><polygon points="8,4 12,6.5 12,9.5 8,12 4,9.5 4,6.5" fill="#AFA9EC"/></svg></div><span style="color:#fff;font-size:14px;font-weight:600;">Nexus Infinity Corporation</span></div><div style="color:#AFA9EC;font-size:10px;text-align:center;margin-top:2px;">Estado de cuenta mensual</div></div>
+  <div class="scr">
+    <div class="rbody">
+      <div style="text-align:center;margin-bottom:12px;"><div style="font-size:15px;font-weight:600;color:var(--text);">Estado de cuenta — Abril 2025</div><div style="font-size:11px;color:var(--text3);margin-top:2px;">N° REC-MES-2025-04-20847</div></div>
+      <div style="background:#f4f5f9;border-radius:10px;padding:10px;margin-bottom:10px;"><div class="rr"><span class="rl">Estudiante</span><span class="rv">Carlos Mamani</span></div><div class="rr"><span class="rl">Unidad educativa</span><span class="rv">U.E. Bolivia Libre</span></div><div class="rr" style="margin-bottom:0;"><span class="rl">Período</span><span class="rv">Abril 2025 (1–30 abr)</span></div></div>
+      <div class="dd"></div>
+      <div class="rlabel">Recargas del mes</div>
+      <div class="rr"><span class="rl">06/04 — Papá (Nexus Pay)</span><span class="rv pos">+Bs. 100.00</span></div>
+      <div class="rr"><span class="rl">18/03 — Mamá (Visa)</span><span class="rv pos">+Bs. 150.00</span></div>
+      <div class="rr" style="margin-bottom:0;"><span class="rl">01/03 — BCP transferencia</span><span class="rv pos">+Bs. 37.00</span></div>
+      <div class="dd"></div>
+      <div class="rr"><span class="rl" style="font-weight:600;">Total recargado</span><span class="rv pos" style="font-weight:600;">+Bs. 287.00</span></div>
+      <div class="dd"></div>
+      <div class="rlabel">Consumo por categoría</div>
+      <div class="rr"><span class="rl">Almuerzos (18 días)</span><span class="rv neg">-Bs. 196.00</span></div>
+      <div class="rr"><span class="rl">Snacks (12 ítems)</span><span class="rv neg">-Bs. 36.50</span></div>
+      <div class="rr" style="margin-bottom:0;"><span class="rl">Bebidas (6 ítems)</span><span class="rv neg">-Bs. 12.00</span></div>
+      <div class="dd"></div>
+      <div class="rr"><span class="rl" style="font-weight:600;">Total consumido</span><span class="rv neg" style="font-weight:600;">-Bs. 244.50</span></div>
+      <div class="dd"></div>
+      <div class="rr"><span style="font-size:14px;font-weight:600;color:var(--text);">Saldo final</span><span style="font-size:15px;font-weight:600;color:var(--nx-teal);">Bs. 42.50</span></div>
+      <div class="dd"></div>
+      <div class="rlabel">Asistencia</div>
+      <div class="rr"><span class="rl">Días con almuerzo</span><span class="rv" style="color:var(--nx-teal);">18/20 (90%)</span></div>
+      <div class="rr"><span class="rl">Promedio diario</span><span class="rv">Bs. 13.58</span></div>
+      <div class="dd"></div>
+      <div class="rlabel">Evaluación nutricional IA</div>
+      <div class="rr"><span class="rl">Kcal promedio/día</span><span class="rv">640 kcal</span></div>
+      <div class="rr"><span class="rl">Calificación IA</span><span class="rv" style="color:var(--nx-teal);">Alimentación saludable</span></div>
+      <div class="rr" style="margin-bottom:0;"><span class="rl">Sugerencia IA</span><span class="rv" style="color:var(--nx-amber);">Más frutas y verduras</span></div>
+      <div class="dd"></div>
+      <div style="text-align:center;"><div style="display:flex;justify-content:center;margin-bottom:6px;"><svg width="60" height="16" viewBox="0 0 60 16"><rect x="0" y="3" width="2" height="13" fill="#534AB7"/><rect x="3" y="0" width="1" height="16" fill="#534AB7"/><rect x="5" y="5" width="2" height="11" fill="#534AB7"/><rect x="8" y="1" width="1" height="15" fill="#534AB7"/><rect x="10" y="4" width="2" height="12" fill="#534AB7"/><rect x="13" y="2" width="1" height="14" fill="#534AB7"/><rect x="15" y="6" width="2" height="10" fill="#534AB7"/><rect x="18" y="0" width="1" height="16" fill="#534AB7"/><rect x="20" y="4" width="2" height="12" fill="#534AB7"/><rect x="23" y="2" width="1" height="14" fill="#534AB7"/><rect x="25" y="0" width="2" height="16" fill="#534AB7"/><rect x="28" y="3" width="1" height="13" fill="#534AB7"/><rect x="30" y="1" width="2" height="15" fill="#534AB7"/><rect x="33" y="5" width="1" height="11" fill="#534AB7"/><rect x="35" y="0" width="2" height="16" fill="#534AB7"/><rect x="38" y="4" width="1" height="12" fill="#534AB7"/><rect x="40" y="2" width="2" height="14" fill="#534AB7"/><rect x="43" y="0" width="1" height="16" fill="#534AB7"/><rect x="45" y="5" width="2" height="11" fill="#534AB7"/><rect x="48" y="2" width="2" height="14" fill="#534AB7"/></svg></div><div style="font-size:10px;color:#aaa;">REC-MES-2025-04-20847 · Nexus Infinity Corp.</div><div style="font-size:10px;color:#bbb;margin-top:1px;">Documento oficial · Bolivia</div></div>
+    </div>
+  </div>
+  <button class="btn-p" onclick="G('p-recibo-sel')">Compartir / Descargar PDF</button>
+  <button class="btn-o" onclick="G('p-consumo')">Volver al consumo</button>
+</div>
+
+<!-- ========== AGENTE IA ========== -->
+<div class="pg" id="p-chat">
+  <div class="sb"><span class="st">9:41</span><div class="si"><span>●●●</span><span>82%</span></div></div>
+  <div class="page-hdr"><button class="back-btn" onclick="G('p-home')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></button><div style="flex:1;"><div class="page-title">Nexus IA — Atención al cliente</div><div class="page-sub">Texto y voz · Disponible 24/7</div></div><div style="width:8px;height:8px;background:var(--nx-teal);border-radius:50%;margin-right:4px;"></div></div>
+  <div class="ca" id="chat-area">
+    <div class="av"><div class="avd"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="6,1 11,3.5 11,8.5 6,11 1,8.5 1,3.5" fill="none" stroke="#534AB7" stroke-width="1"/><circle cx="6" cy="6" r="2" fill="#534AB7"/></svg></div><div class="mb mai">Hola Carlos! Soy Nexus IA. Puedo ayudarte con saldo, menú, pedidos y más. También puedes enviarme un audio.</div></div>
+    <div class="mt">Nexus IA · ahora</div>
+    <div class="av"><div class="avd"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="6,1 11,3.5 11,8.5 6,11 1,8.5 1,3.5" fill="none" stroke="#534AB7" stroke-width="1"/><circle cx="6" cy="6" r="2" fill="#534AB7"/></svg></div><div class="mb mai" style="background:#FFF3E0;border-color:#EF9F27;"><span style="font-size:11px;color:#633806;font-weight:600;">Alerta de saldo</span><br><span style="font-size:11px;color:#854F0B;">Tu saldo es Bs. 42.50 (≤50 Bs.). Tus padres fueron notificados. ¿Deseas solicitar recarga?</span></div></div>
+    <div class="mt">Nexus IA · 9:38</div>
+    <div class="mb mu">¿Cuánto cuesta el almuerzo de mañana?</div>
+    <div class="mt mtr">Tú · 9:39</div>
+    <div class="av"><div class="avd"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="6,1 11,3.5 11,8.5 6,11 1,8.5 1,3.5" fill="none" stroke="#534AB7" stroke-width="1"/><circle cx="6" cy="6" r="2" fill="#534AB7"/></svg></div><div class="mb mai">El menú de mañana (Sopa + segundo) cuesta Bs. 14.00. Con tu saldo actual de Bs. 42.50 tienes para 3 almuerzos más.</div></div>
+    <div class="mt">Nexus IA · 9:39</div>
+    <div style="background:var(--nx-purple-l);border-radius:20px;padding:6px 12px;display:flex;align-items:center;gap:6px;align-self:flex-start;"><div style="width:8px;height:8px;background:var(--nx-purple);border-radius:50%;"></div><div style="display:flex;gap:2px;align-items:center;"><div style="width:3px;height:10px;background:var(--nx-purple);border-radius:2px;"></div><div style="width:3px;height:16px;background:var(--nx-purple);border-radius:2px;"></div><div style="width:3px;height:8px;background:var(--nx-purple);border-radius:2px;"></div><div style="width:3px;height:14px;background:var(--nx-purple);border-radius:2px;"></div><div style="width:3px;height:6px;background:var(--nx-purple);border-radius:2px;"></div></div><span style="font-size:11px;color:var(--nx-purple);">Mensaje de voz · 0:08</span></div>
+    <div class="mt mtr">Tú · 9:40</div>
+  </div>
+  <div class="cir">
+    <button class="cvb" id="voice-btn" onclick="TV()"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="4.5" y="1" width="5" height="8" rx="2.5" fill="#fff"/><path d="M2 7.5a5 5 0 0010 0" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round"/><line x1="7" y1="12.5" x2="7" y2="14" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+    <input class="cin" id="chat-inp" placeholder="Escribe o usa el micrófono..."/>
+    <button class="csb" onclick="SC()"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M12 7L2 2l2 5-2 5 10-5z" fill="#534AB7"/></svg></button>
+  </div>
+  <div class="bn">
+    <button class="ni" onclick="G('p-home')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 9l7-6 7 6v8H13v-5H7v5H3V9z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Inicio</span></button>
+    <button class="ni" onclick="G('p-menu')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Menú</span></button>
+    <button class="ni" onclick="G('p-wallet')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="6" width="16" height="11" rx="2" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Billetera</span></button>
+    <button class="ni" onclick="G('p-consumo')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 14l4-5 3 3 3-4 4 6H4z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Consumo</span></button>
+    <button class="ni" onclick="G('p-orden')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="2" width="14" height="16" rx="2" stroke="#888" stroke-width="1.4" fill="none"/><path d="M7 7h6M7 10h6M7 13h4" stroke="#888" stroke-width="1.2" stroke-linecap="round"/><circle cx="14" cy="14" r="4" fill="#f4f5f9" stroke="#888" stroke-width="1.3"/><path d="M12.5 14l1 1 2-2" stroke="#888" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl">Orden</span></button>
+    <button class="ni active"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 5h12a1 1 0 011 1v7a1 1 0 01-1 1H7l-3 2V6a1 1 0 011-1z" stroke="#534AB7" stroke-width="1.4" fill="none"/></svg><span class="nl" style="color:#534AB7;">IA</span></button>
+    <button class="ni" onclick="G('p-config')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="#888" stroke-width="1.4" fill="none"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="#888" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl">Config.</span></button>
+  </div>
+</div>
+
+<!-- ========== NOTIFICACIONES ========== -->
+<div class="pg" id="p-notif">
+  <div class="sb"><span class="st">9:41</span><div class="si"><span>●●●</span><span>82%</span></div></div>
+  <div class="page-hdr"><button class="back-btn" onclick="G('p-home')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></button><div><div class="page-title">Notificaciones</div><div class="page-sub">Centro de alertas</div></div></div>
+  <div class="scr">
+    <div style="height:10px;"></div>
+    <div class="notif-item" style="border-left:3px solid var(--nx-red);border-radius:0 12px 12px 0;"><div class="hii" style="background:var(--nx-red-l);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2l6 11H2L8 2z" fill="#F09595"/><path d="M8 6v3M8 11h.01" stroke="#791F1F" stroke-width="1.2" stroke-linecap="round"/></svg></div><div><div class="hitt" style="font-size:12px;">Saldo bajo — Bs. 42.50 (≤50 Bs.)</div><div class="hid">Hoy · 9:38 · Padres notificados</div></div></div>
+    <div class="notif-item" style="border-left:3px solid var(--nx-amber);border-radius:0 12px 12px 0;"><div class="hii" style="background:var(--nx-amber-l);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#BA7517" stroke-width="1.3" fill="none"/><path d="M8 5v3.5M8 10.5h.01" stroke="#633806" stroke-width="1.2" stroke-linecap="round"/></svg></div><div><div class="hitt" style="font-size:12px;">Selecciona menú para mañana</div><div class="hid">Hoy · 18:00 · Recordatorio IA</div></div></div>
+    <div class="notif-item" style="border-left:3px solid var(--nx-teal);border-radius:0 12px 12px 0;"><div class="hii" style="background:var(--nx-teal-l);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3 3 7-6" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/></svg></div><div><div class="hitt" style="font-size:12px;">Almuerzo recogido — 11:45</div><div class="hid">Hoy · Notif. enviada a mamá</div></div></div>
+    <div class="notif-item"><div class="hii" style="background:var(--nx-green-l);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/></svg></div><div><div class="hitt" style="font-size:12px;">Recarga recibida +Bs. 50.00</div><div class="hid">Ayer · 19:12 · Papá (Nexus Pay)</div></div></div>
+    <div class="notif-item"><div class="hii" style="background:var(--nx-purple-l);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><polygon points="8,2 14,5 14,11 8,14 2,11 2,5" stroke="#534AB7" stroke-width="1.3" fill="none"/><circle cx="8" cy="8" r="2" fill="#534AB7"/></svg></div><div><div class="hitt" style="font-size:12px;">Nexus IA: recomendación nutricional</div><div class="hid">Ayer · 17:00</div></div></div>
+  </div>
+</div>
+
+<!-- ========== CONFIGURACIÓN ========== -->
+<div class="pg" id="p-config">
+  <div class="sb"><span class="st">9:41</span><div class="si"><span>●●●</span><span>82%</span></div></div>
+  <div class="page-hdr"><button class="back-btn" onclick="G('p-home')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></button><div><div class="page-title">Configuración</div><div class="page-sub">Alertas, notificaciones y perfil</div></div></div>
+  <div class="scr">
+    <div style="height:10px;"></div>
+    <div class="sec-hdr">Alertas de IA</div>
+    <div class="nfr"><div class="nfi"><div class="nft">Alerta saldo bajo (≤50 Bs.)</div><div class="nfd">Notifica al estudiante y al padre</div></div><button class="tg on" id="t1" onclick="TS('t1')"><div class="tgt"></div></button></div>
+    <div class="nfr"><div class="nfi"><div class="nft">Recordatorio selección de menú</div><div class="nfd">Alerta IA a las 18:00</div></div><button class="tg on" id="t2" onclick="TS('t2')"><div class="tgt"></div></button></div>
+    <div class="sec-hdr">Notif. de retiro a padres</div>
+    <div class="nfr" style="border-left:3px solid var(--nx-red);border-radius:0 12px 12px 0;"><div class="nfi"><div class="nft">Notificación automática (≤10 años)</div><div class="nfd">Siempre activo — no se puede desactivar</div></div><span class="bl2">Obligatorio</span></div>
+    <div class="nfr" style="border-left:3px solid var(--nx-blue);border-radius:0 12px 12px 0;"><div class="nfi"><div class="nft">Notif. retiro a padres (11–18 años)</div><div class="nfd">Opcional — el estudiante controla</div></div><button class="tg off" id="t3" onclick="TS('t3')"><div class="tgt"></div></button></div>
+    <div class="sec-hdr">Accesibilidad y voz</div>
+    <div class="nfr"><div class="nfi"><div class="nft">Modo accesibilidad</div><div class="nfd">Fuente grande, alto contraste</div></div><button class="tg off" id="t4" onclick="TS('t4')"><div class="tgt"></div></button></div>
+    <div class="nfr"><div class="nfi"><div class="nft">Respuestas de voz — Nexus IA</div><div class="nfd">El agente responde también por audio</div></div><button class="tg on" id="t5" onclick="TS('t5')"><div class="tgt"></div></button></div>
+    <div class="sec-hdr">Perfil y contacto</div>
+    <div class="wm"><div class="wmii" style="background:var(--nx-purple-l);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="6" r="3.5" stroke="#534AB7" stroke-width="1.3" fill="none"/><path d="M3 15c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#534AB7" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg></div><div><div class="wmt">Datos del estudiante</div><div class="wms">Carlos Mamani · 7° B · ID-20847</div></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-left:auto;"><path d="M6 4l4 4-4 4" stroke="#bbb" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    <div class="wm"><div class="wmii" style="background:var(--nx-teal-l);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="6" r="3.5" stroke="#1D9E75" stroke-width="1.3" fill="none"/><path d="M3 15c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#1D9E75" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg></div><div><div class="wmt">Información de padres</div><div class="wms">Rosa Quispe · Juan Mamani vinculados</div></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-left:auto;"><path d="M6 4l4 4-4 4" stroke="#bbb" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    <div class="wm"><div class="wmii" style="background:var(--nx-coral-l);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9a6 6 0 0012 0" stroke="#993C1D" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M9 3v12M6 6l3-3 3 3" stroke="#993C1D" stroke-width="1.3" stroke-linecap="round"/></svg></div><div><div class="wmt">Llamar al comedor</div><div class="wms">(591) 2-2234567 · Lun–Vie 7–14h</div></div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-left:auto;"><path d="M6 4l4 4-4 4" stroke="#bbb" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    <div style="text-align:center;padding:16px 0 8px;"><div style="font-size:11px;color:var(--text3);">Nexus Infinity Corporation</div><div style="font-size:10px;color:#bbb;margin-top:2px;">Comedor Inteligente v2.4.1 · Bolivia</div></div>
+  </div>
+  <div class="bn">
+    <button class="ni" onclick="G('p-home')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 9l7-6 7 6v8H13v-5H7v5H3V9z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Inicio</span></button>
+    <button class="ni" onclick="G('p-menu')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Menú</span></button>
+    <button class="ni" onclick="G('p-wallet')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="6" width="16" height="11" rx="2" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Billetera</span></button>
+    <button class="ni" onclick="G('p-consumo')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 14l4-5 3 3 3-4 4 6H4z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Consumo</span></button>
+    <button class="ni" onclick="G('p-orden')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="2" width="14" height="16" rx="2" stroke="#888" stroke-width="1.4" fill="none"/><path d="M7 7h6M7 10h6M7 13h4" stroke="#888" stroke-width="1.2" stroke-linecap="round"/><circle cx="14" cy="14" r="4" fill="#f4f5f9" stroke="#888" stroke-width="1.3"/><path d="M12.5 14l1 1 2-2" stroke="#888" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl">Orden</span></button>
+    <button class="ni" onclick="G('p-chat')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 5h12a1 1 0 011 1v7a1 1 0 01-1 1H7l-3 2V6a1 1 0 011-1z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">IA</span></button>
+    <button class="ni active"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="#534AB7" stroke-width="1.4" fill="none"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="#534AB7" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl" style="color:#534AB7;">Config.</span></button>
+  </div>
+</div>
+
+<script>
+function G(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById(id);
+  if(pg){pg.classList.add('active');pg.scrollTop=0;}
+}
+function ST(tab){
+  ['dia','semana','mes'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('active',t===tab);
+    const c=document.getElementById('ct-'+t);
+    c.style.display=t===tab?'flex':'none';
+    if(t===tab)c.style.flexDirection='column';
+  });
+}
+let cday=0;
+const days=['Lunes 7 de abril','Martes 8 de abril','Miércoles 9 de abril','Jueves 10 de abril','Viernes 11 de abril','Sábado 12 de abril'];
+function CD(d){
+  cday=Math.max(0,Math.min(days.length-1,cday+d));
+  document.getElementById('day-lbl').textContent=days[cday];
+}
+function TD(id){
+  const el=document.getElementById(id);
+  if(el)el.style.display=el.style.display==='none'?'block':'none';
+}
+function TS(id){
+  const b=document.getElementById(id);
+  if(!b)return;
+  if(b.classList.contains('on')){b.classList.replace('on','off');b.style.background='#ccc';b.style.justifyContent='flex-start';}
+  else{b.classList.replace('off','on');b.style.background='#534AB7';b.style.justifyContent='flex-end';}
+}
+let va=false;
+function TV(){
+  const b=document.getElementById('voice-btn');
+  const i=document.getElementById('chat-inp');
+  va=!va;
+  b.style.background=va?'#E24B4A':'#534AB7';
+  i.placeholder=va?'Grabando... toca para detener':'Escribe o usa el micrófono...';
+}
+function SC(){
+  const i=document.getElementById('chat-inp');
+  const a=document.getElementById('chat-area');
+  const t=i.value.trim();
+  if(!t)return;
+  const u=document.createElement('div');u.className='mb mu';u.textContent=t;a.appendChild(u);
+  const ut=document.createElement('div');ut.className='mt mtr';ut.textContent='Tú · ahora';a.appendChild(ut);
+  i.value='';
+  setTimeout(()=>{
+    const r=document.createElement('div');r.className='av';
+    r.innerHTML='<div class="avd"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="6,1 11,3.5 11,8.5 6,11 1,8.5 1,3.5" fill="none" stroke="#534AB7" stroke-width="1"/><circle cx="6" cy="6" r="2" fill="#534AB7"/></svg></div><div class="mb mai">Entendido! Estoy procesando tu consulta. ¿En qué más puedo ayudarte hoy con tu comedor?</div>';
+    a.appendChild(r);
+    const at=document.createElement('div');at.className='mt';at.textContent='Nexus IA · ahora';a.appendChild(at);
+    a.scrollTop=a.scrollHeight;
+  },900);
+}
+
+/* ---- ORDER MODULE LOGIC ---- */
+// Set current date on order page
+document.addEventListener('DOMContentLoaded', function(){
+  const el = document.getElementById('ord-fecha');
+  if(el){
+    const d = new Date();
+    el.textContent = d.toLocaleDateString('es-BO',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  }
+});
+
+function genOrderNum(){
+  const d=new Date();
+  const dd=String(d.getDate()).padStart(2,'0');
+  const mm=String(d.getMonth()+1).padStart(2,'0');
+  const yy=String(d.getFullYear()).slice(2);
+  const rand=Math.floor(1000+Math.random()*9000);
+  return 'NX-'+yy+mm+dd+'-'+rand;
+}
+
+let currentOrder = null;
+
+function crearPedido(){
+  const menu = document.getElementById('ord-menu-sel');
+  const snacks = document.querySelectorAll('.snack-check:checked');
+  if(!menu||menu.value===''){
+    showToast('Selecciona un menú primero','warn');return;
+  }
+  const num = genOrderNum();
+  const menuText = menu.options[menu.selectedIndex].text;
+  let snackList=[];
+  snacks.forEach(s=>snackList.push(s.dataset.name+' Bs.'+s.dataset.price));
+  const menuPrice = parseFloat(menu.options[menu.selectedIndex].dataset.price);
+  let snackTotal = 0;
+  snacks.forEach(s=>snackTotal+=parseFloat(s.dataset.price));
+  const total = (menuPrice+snackTotal).toFixed(2);
+
+  currentOrder = {num, menuText, menuPrice, snackList, total};
+
+  document.getElementById('ord-num-display').textContent = num;
+  document.getElementById('ord-menu-display').textContent = menuText+' — Bs. '+menuPrice.toFixed(2);
+  document.getElementById('ord-snacks-display').textContent = snackList.length>0 ? snackList.join(', ') : 'Ninguno';
+  document.getElementById('ord-total-display').textContent = 'Bs. '+total;
+  document.getElementById('ord-time-display').textContent = new Date().toLocaleTimeString('es-BO',{hour:'2-digit',minute:'2-digit'})+' — '+new Date().toLocaleDateString('es-BO',{weekday:'short',day:'numeric',month:'short'});
+
+  // Draw QR-like graphic with order number embedded
+  drawOrderQR(num);
+  G('p-orden-detalle');
+}
+
+function drawOrderQR(num){
+  const canvas = document.getElementById('ord-qr-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width=180; canvas.height=180;
+  ctx.fillStyle='#fff';
+  ctx.fillRect(0,0,180,180);
+  // Corners
+  const corners=[[10,10],[130,10],[10,130]];
+  corners.forEach(([x,y])=>{
+    ctx.strokeStyle='#534AB7';ctx.lineWidth=3;
+    ctx.strokeRect(x,y,40,40);
+    ctx.fillStyle='#534AB7';
+    ctx.fillRect(x+8,y+8,24,24);
+  });
+  // Dots pattern seeded by order number
+  ctx.fillStyle='#534AB7';
+  let seed=0; for(let c of num) seed+=c.charCodeAt(0);
+  const positions=[];
+  for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+    const val=(seed*31+r*13+c*7)%17;
+    if(val<8) positions.push([60+c*14,60+r*14]);
+  }
+  positions.forEach(([x,y])=>ctx.fillRect(x,y,10,10));
+  // Bottom-right corner
+  ctx.strokeStyle='#534AB7';ctx.lineWidth=3;
+  ctx.strokeRect(130,130,40,40);
+  ctx.fillStyle='#534AB7';
+  ctx.fillRect(138,138,24,24);
+  // Order number text at bottom
+  ctx.fillStyle='#534AB7';
+  ctx.font='bold 9px monospace';
+  ctx.textAlign='center';
+  ctx.fillText(num,90,175);
+}
+
+function verEntrega(){
+  G('p-orden-entrega');
+  setTimeout(()=>startScanner(),300);
+}
+
+let scannerRunning=false;
+function startScanner(){
+  scannerRunning=true;
+  const overlay=document.getElementById('scan-overlay');
+  if(overlay) overlay.style.display='flex';
+  // Simulate scanner animation only (no real camera)
+}
+
+function stopScanner(){
+  scannerRunning=false;
+  const overlay=document.getElementById('scan-overlay');
+  if(overlay) overlay.style.display='none';
+}
+
+function simularEscaneo(){
+  if(!currentOrder){showToast('No hay pedido activo','warn');return;}
+  stopScanner();
+  registrarEntrega(currentOrder.num);
+}
+
+function validarManual(){
+  const inp=document.getElementById('manual-num');
+  if(!inp||!inp.value.trim()){showToast('Ingresa el número de pedido','warn');return;}
+  const val=inp.value.trim().toUpperCase();
+  if(currentOrder && val===currentOrder.num){
+    registrarEntrega(val);
+  } else {
+    showToast('Número de pedido no encontrado','error');
+  }
+}
+
+function registrarEntrega(num){
+  document.getElementById('entrega-num').textContent=num;
+  document.getElementById('entrega-hora').textContent=new Date().toLocaleTimeString('es-BO',{hour:'2-digit',minute:'2-digit'});
+  if(currentOrder){
+    document.getElementById('entrega-menu').textContent=currentOrder.menuText;
+    document.getElementById('entrega-total').textContent='Bs. '+currentOrder.total;
+  }
+  G('p-orden-confirmada');
+}
+
+function showToast(msg,type){
+  let t=document.getElementById('nx-toast');
+  if(!t){t=document.createElement('div');t.id='nx-toast';t.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);padding:8px 18px;border-radius:20px;font-size:12px;font-weight:600;z-index:9999;font-family:var(--font);transition:opacity 0.3s;';document.body.appendChild(t);}
+  t.textContent=msg;
+  t.style.background=type==='error'?'#E24B4A':type==='warn'?'#EF9F27':'#1D9E75';
+  t.style.color='#fff';
+  t.style.opacity='1';
+  setTimeout(()=>t.style.opacity='0',2200);
+}
+</script>
+
+<!-- ===== ORDEN DE PEDIDO — CREAR ===== -->
+<div class="pg" id="p-orden">
+  <div class="sb"><span class="st" id="ord-time">9:41</span><div class="si"><span>●●●</span><span>82%</span></div></div>
+  <div class="page-hdr">
+    <button class="back-btn" onclick="G('p-home')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    <div style="flex:1;"><div class="page-title">Nueva orden de pedido</div><div class="page-sub">Genera tu orden con código único</div></div>
+  </div>
+  <div class="scr">
+    <div style="height:12px;"></div>
+
+    <!-- Info estudiante -->
+    <div style="background:var(--nx-dark2);margin:0 14px 14px;border-radius:14px;padding:14px;border:0.5px solid var(--nx-dark3);">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:40px;height:40px;background:var(--nx-purple);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:600;flex-shrink:0;">CM</div>
+        <div>
+          <div style="color:#fff;font-size:14px;font-weight:600;">Carlos Mamani</div>
+          <div style="color:#AFA9EC;font-size:11px;">7° Grado B · ID-20847 · Saldo: Bs. 42.50</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fecha / turno -->
+    <div style="display:flex;gap:8px;padding:0 14px 12px;">
+      <div style="flex:1;background:var(--card);border-radius:12px;padding:10px;border:0.5px solid var(--border);text-align:center;">
+        <div style="font-size:10px;color:var(--text3);margin-bottom:3px;">Fecha</div>
+        <div style="font-size:12px;font-weight:600;color:var(--text);" id="ord-fecha">Lun 7 abr 2025</div>
+      </div>
+      <div style="flex:1;background:var(--card);border-radius:12px;padding:10px;border:0.5px solid var(--border);text-align:center;">
+        <div style="font-size:10px;color:var(--text3);margin-bottom:3px;">Turno</div>
+        <div style="font-size:12px;font-weight:600;color:var(--nx-purple);">Almuerzo · 11:30</div>
+      </div>
+      <div style="flex:1;background:var(--card);border-radius:12px;padding:10px;border:0.5px solid var(--border);text-align:center;">
+        <div style="font-size:10px;color:var(--text3);margin-bottom:3px;">Estado</div>
+        <div style="font-size:12px;font-weight:600;color:var(--nx-teal);">Activo</div>
+      </div>
+    </div>
+
+    <div class="stl">Selecciona tu menú</div>
+    <div style="padding:0 14px 12px;">
+      <select id="ord-menu-sel" class="ifsel" style="margin:0;width:100%;font-size:13px;">
+        <option value="">-- Elige una opción --</option>
+        <option value="A" data-price="12.00">Pollo a la plancha con arroz — Bs. 12.00</option>
+        <option value="B" data-price="14.00">Sopa de fideos + segundo — Bs. 14.00</option>
+        <option value="C" data-price="13.00">Tallarín rojo con pollo — Bs. 13.00</option>
+        <option value="D" data-price="11.00">Arroz con pollo + ensalada — Bs. 11.00</option>
+      </select>
+    </div>
+
+    <div class="stl">Agregar snacks (opcional)</div>
+    <div style="padding:0 14px 12px;display:flex;flex-direction:column;gap:8px;">
+      <label style="background:var(--card);border-radius:12px;padding:10px 14px;border:0.5px solid var(--border);display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <input type="checkbox" class="snack-check" data-name="Empanada de jamón" data-price="4.00" style="accent-color:var(--nx-purple);width:16px;height:16px;flex-shrink:0;"/>
+        <div style="width:32px;height:32px;background:var(--nx-amber-l);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><ellipse cx="8" cy="9" rx="5" ry="4" fill="#EF9F27"/></svg></div>
+        <div style="flex:1;"><div style="font-size:12px;font-weight:600;color:var(--text);">Empanada de jamón</div><div style="font-size:11px;color:var(--text3);">250 kcal</div></div>
+        <div style="font-size:13px;font-weight:600;color:var(--nx-purple);">Bs. 4.00</div>
+      </label>
+      <label style="background:var(--card);border-radius:12px;padding:10px 14px;border:0.5px solid var(--border);display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <input type="checkbox" class="snack-check" data-name="Sandwich integral" data-price="5.50" style="accent-color:var(--nx-purple);width:16px;height:16px;flex-shrink:0;"/>
+        <div style="width:32px;height:32px;background:var(--nx-green-l);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="6" width="10" height="7" rx="2" fill="#97C459"/></svg></div>
+        <div style="flex:1;"><div style="font-size:12px;font-weight:600;color:var(--text);">Sandwich integral</div><div style="font-size:11px;color:var(--text3);">280 kcal</div></div>
+        <div style="font-size:13px;font-weight:600;color:var(--nx-purple);">Bs. 5.50</div>
+      </label>
+      <label style="background:var(--card);border-radius:12px;padding:10px 14px;border:0.5px solid var(--border);display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <input type="checkbox" class="snack-check" data-name="Yogur con fruta" data-price="6.00" style="accent-color:var(--nx-purple);width:16px;height:16px;flex-shrink:0;"/>
+        <div style="width:32px;height:32px;background:var(--nx-purple-l);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" fill="#AFA9EC"/></svg></div>
+        <div style="flex:1;"><div style="font-size:12px;font-weight:600;color:var(--text);">Yogur con fruta</div><div style="font-size:11px;color:var(--text3);">180 kcal</div></div>
+        <div style="font-size:13px;font-weight:600;color:var(--nx-purple);">Bs. 6.00</div>
+      </label>
+      <label style="background:var(--card);border-radius:12px;padding:10px 14px;border:0.5px solid var(--border);display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <input type="checkbox" class="snack-check" data-name="Jugo natural" data-price="3.50" style="accent-color:var(--nx-purple);width:16px;height:16px;flex-shrink:0;"/>
+        <div style="width:32px;height:32px;background:var(--nx-coral-l);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="4" y="4" width="8" height="9" rx="2" fill="#F0997B"/></svg></div>
+        <div style="flex:1;"><div style="font-size:12px;font-weight:600;color:var(--text);">Jugo natural</div><div style="font-size:11px;color:var(--text3);">90 kcal</div></div>
+        <div style="font-size:13px;font-weight:600;color:var(--nx-purple);">Bs. 3.50</div>
+      </label>
+    </div>
+
+    <div style="background:var(--nx-purple-l);border-radius:12px;margin:0 14px 14px;padding:12px 14px;display:flex;align-items:center;gap:8px;">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;"><polygon points="7,1 13,4 13,10 7,13 1,10 1,4" fill="none" stroke="#534AB7" stroke-width="1.2"/><circle cx="7" cy="7" r="2" fill="#534AB7"/></svg>
+      <div style="font-size:11px;color:#3C3489;line-height:1.5;">Al confirmar se genera un número de orden único y un código QR para recoger tu pedido en el comedor.</div>
+    </div>
+    <div style="height:8px;"></div>
+  </div>
+  <button class="btn-p" onclick="crearPedido()">Confirmar y generar orden</button>
+  <div class="bn">
+    <button class="ni" onclick="G('p-home')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 9l7-6 7 6v8H13v-5H7v5H3V9z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Inicio</span></button>
+    <button class="ni" onclick="G('p-menu')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Menú</span></button>
+    <button class="ni" onclick="G('p-wallet')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="6" width="16" height="11" rx="2" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Billetera</span></button>
+    <button class="ni" onclick="G('p-consumo')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 14l4-5 3 3 3-4 4 6H4z" stroke="#888" stroke-width="1.4" fill="none" stroke-linejoin="round"/></svg><span class="nl">Consumo</span></button>
+    <button class="ni active"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="2" width="14" height="16" rx="2" stroke="#534AB7" stroke-width="1.4" fill="none"/><path d="M7 7h6M7 10h6M7 13h4" stroke="#534AB7" stroke-width="1.2" stroke-linecap="round"/><circle cx="14" cy="14" r="4" fill="#f4f5f9" stroke="#534AB7" stroke-width="1.3"/><path d="M12.5 14l1 1 2-2" stroke="#534AB7" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl" style="color:#534AB7;">Orden</span></button>
+    <button class="ni" onclick="G('p-chat')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 5h12a1 1 0 011 1v7a1 1 0 01-1 1H7l-3 2V6a1 1 0 011-1z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">IA</span></button>
+    <button class="ni" onclick="G('p-config')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="#888" stroke-width="1.4" fill="none"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="#888" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl">Config.</span></button>
+  </div>
+</div>
+
+<!-- ===== ORDEN DETALLE — QR GENERADO ===== -->
+<div class="pg" id="p-orden-detalle">
+  <div class="sb"><span class="st">9:41</span><div class="si"><span>●●●</span><span>82%</span></div></div>
+  <div class="page-hdr">
+    <button class="back-btn" onclick="G('p-orden')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    <div style="flex:1;"><div class="page-title">Orden generada</div><div class="page-sub">Nexus Infinity · Comedor Educativo</div></div>
+    <div style="background:#1D9E75;border-radius:8px;padding:4px 10px;"><span style="color:#fff;font-size:11px;font-weight:600;">Pendiente</span></div>
+  </div>
+  <div class="scr">
+    <div style="display:flex;flex-direction:column;align-items:center;padding:16px 14px;">
+
+      <!-- Número de orden grande -->
+      <div style="background:var(--nx-dark2);border-radius:14px;padding:14px 20px;margin-bottom:14px;width:100%;text-align:center;border:0.5px solid var(--nx-dark3);">
+        <div style="color:#AFA9EC;font-size:11px;margin-bottom:4px;letter-spacing:0.5px;">NÚMERO DE ORDEN</div>
+        <div style="color:#fff;font-size:22px;font-weight:600;font-family:monospace;letter-spacing:1px;" id="ord-num-display">NX-250407-1234</div>
+        <div style="color:#AFA9EC;font-size:11px;margin-top:4px;" id="ord-time-display">11:32 — Lun 7 abr</div>
+      </div>
+
+      <!-- QR Canvas -->
+      <div style="background:#fff;border-radius:16px;padding:12px;border:2.5px solid var(--nx-purple);margin-bottom:12px;">
+        <canvas id="ord-qr-canvas" width="180" height="180"></canvas>
+      </div>
+      <div style="font-size:11px;color:var(--text3);text-align:center;margin-bottom:14px;">Muestra este QR o el número de orden al operador del comedor</div>
+
+      <!-- Detalle del pedido -->
+      <div style="background:var(--card);border-radius:14px;width:100%;padding:14px;border:0.5px solid var(--border);margin-bottom:10px;">
+        <div style="font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px;">Detalle del pedido</div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:12px;color:var(--text3);">Estudiante</span><span style="font-size:12px;font-weight:600;color:var(--text);">Carlos Mamani · 7°B</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;padding-bottom:8px;border-bottom:0.5px dashed var(--border);"><span style="font-size:12px;color:var(--text3);">Menú</span><span style="font-size:12px;font-weight:600;color:var(--text);text-align:right;max-width:60%;" id="ord-menu-display">Pollo a la plancha — Bs. 12.00</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;padding-bottom:8px;border-bottom:0.5px dashed var(--border);"><span style="font-size:12px;color:var(--text3);">Snacks</span><span style="font-size:12px;color:var(--text);text-align:right;max-width:60%;" id="ord-snacks-display">Ninguno</span></div>
+        <div style="display:flex;justify-content:space-between;"><span style="font-size:14px;font-weight:600;color:var(--text);">Total</span><span style="font-size:15px;font-weight:600;color:var(--nx-purple);" id="ord-total-display">Bs. 12.00</span></div>
+      </div>
+
+      <!-- Alerta notif padre -->
+      <div class="ab gr" style="margin:0 0 10px;width:100%;">
+        <div class="abi" style="background:var(--nx-teal);"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+        <div><div class="abt gr">Orden enviada al comedor</div><div class="abd gr">El operador recibirá tu pedido. Al recogerlo se notificará a tus padres.</div></div>
+      </div>
+
+      <div style="height:8px;"></div>
+    </div>
+  </div>
+  <button class="btn-p" onclick="verEntrega()" style="margin-bottom:4px;">Registrar entrega / Escanear QR</button>
+  <button class="btn-o" onclick="G('p-home')" style="margin-bottom:0;">Volver al inicio</button>
+  <div style="padding-bottom:max(8px,env(safe-area-inset-bottom,8px));"></div>
+</div>
+
+<!-- ===== ORDEN ENTREGA — ESCANER + MANUAL ===== -->
+<div class="pg" id="p-orden-entrega">
+  <div class="sb"><span class="st">9:41</span><div class="si"><span>●●●</span><span>82%</span></div></div>
+  <div class="page-hdr">
+    <button class="back-btn" onclick="G('p-orden-detalle')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    <div><div class="page-title">Registrar entrega</div><div class="page-sub">Lector QR o número de orden</div></div>
+  </div>
+  <div class="scr">
+    <div style="height:12px;"></div>
+
+    <!-- Scanner area -->
+    <div style="margin:0 14px 14px;background:var(--nx-dark);border-radius:16px;overflow:hidden;position:relative;">
+      <div id="scan-overlay" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;min-height:220px;">
+        <!-- Scan frame -->
+        <div style="position:relative;width:180px;height:180px;margin-bottom:12px;">
+          <!-- Corner markers -->
+          <div style="position:absolute;top:0;left:0;width:28px;height:28px;border-top:3px solid var(--nx-purple);border-left:3px solid var(--nx-purple);border-radius:4px 0 0 0;"></div>
+          <div style="position:absolute;top:0;right:0;width:28px;height:28px;border-top:3px solid var(--nx-purple);border-right:3px solid var(--nx-purple);border-radius:0 4px 0 0;"></div>
+          <div style="position:absolute;bottom:0;left:0;width:28px;height:28px;border-bottom:3px solid var(--nx-purple);border-left:3px solid var(--nx-purple);border-radius:0 0 0 4px;"></div>
+          <div style="position:absolute;bottom:0;right:0;width:28px;height:28px;border-bottom:3px solid var(--nx-purple);border-right:3px solid var(--nx-purple);border-radius:0 0 4px 0;"></div>
+          <!-- Scan line animation -->
+          <div id="scan-line" style="position:absolute;left:4px;right:4px;height:2px;background:var(--nx-purple);opacity:0.8;animation:scanLine 1.8s linear infinite;top:20px;"></div>
+          <!-- QR icon center -->
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" opacity="0.3"><rect x="4" y="4" width="20" height="20" rx="2" stroke="#AFA9EC" stroke-width="2" fill="none"/><rect x="36" y="4" width="20" height="20" rx="2" stroke="#AFA9EC" stroke-width="2" fill="none"/><rect x="4" y="36" width="20" height="20" rx="2" stroke="#AFA9EC" stroke-width="2" fill="none"/><rect x="9" y="9" width="10" height="10" fill="#AFA9EC" rx="1"/><rect x="41" y="9" width="10" height="10" fill="#AFA9EC" rx="1"/><rect x="9" y="41" width="10" height="10" fill="#AFA9EC" rx="1"/></svg>
+          </div>
+        </div>
+        <div style="color:#AFA9EC;font-size:12px;text-align:center;">Apunta la cámara al código QR<br>de la orden de pedido</div>
+      </div>
+      <!-- Scan animation CSS -->
+      <style>@keyframes scanLine{0%{top:10px;opacity:1}50%{top:160px;opacity:0.8}100%{top:10px;opacity:1}}</style>
+    </div>
+
+    <!-- Simulate scan button (demo) -->
+    <button onclick="simularEscaneo()" style="width:calc(100% - 28px);margin:0 14px 14px;background:var(--nx-dark2);color:#AFA9EC;border:1px solid var(--nx-dark3);border-radius:12px;padding:12px;font-size:13px;cursor:pointer;font-family:var(--font);font-weight:500;">
+      Simular escaneo exitoso (demo)
+    </button>
+
+    <!-- Divider -->
+    <div style="display:flex;align-items:center;gap:10px;padding:0 14px;margin-bottom:14px;">
+      <div style="flex:1;height:0.5px;background:var(--border);"></div>
+      <span style="font-size:12px;color:var(--text3);font-weight:500;">o ingresa manualmente</span>
+      <div style="flex:1;height:0.5px;background:var(--border);"></div>
+    </div>
+
+    <!-- Manual entry -->
+    <div style="background:var(--card);border-radius:14px;margin:0 14px 14px;padding:14px;border:0.5px solid var(--border);">
+      <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:10px;">Número de orden</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input id="manual-num" placeholder="Ej: NX-250407-1234" style="flex:1;background:#f4f5f9;border:0.5px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--text);font-family:monospace;outline:none;" autocomplete="off" autocapitalize="characters"/>
+        <button onclick="validarManual()" style="background:var(--nx-purple);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);flex-shrink:0;">Validar</button>
+      </div>
+      <div style="font-size:11px;color:var(--text3);margin-top:8px;">El operador del comedor ingresa el número para confirmar la entrega.</div>
+    </div>
+
+    <!-- Órdenes pendientes del día -->
+    <div class="stl">Órdenes del día — pendientes</div>
+    <div class="hi" style="cursor:pointer;" onclick="document.getElementById('manual-num').value='NX-250407-5821'">
+      <div class="hii" style="background:var(--nx-amber-l);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="2" stroke="#BA7517" stroke-width="1.3" fill="none"/><path d="M6 6h4M6 9h3" stroke="#BA7517" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div><div class="hitt">NX-250407-5821</div><div class="hid">Ana Flores · 5°A · Sopa + segundo</div></div>
+      <div style="background:var(--nx-amber-l);color:#633806;font-size:10px;padding:3px 8px;border-radius:20px;flex-shrink:0;font-weight:600;">Pendiente</div>
+    </div>
+    <div class="hi" style="cursor:pointer;" onclick="document.getElementById('manual-num').value='NX-250407-3302'">
+      <div class="hii" style="background:var(--nx-amber-l);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="2" stroke="#BA7517" stroke-width="1.3" fill="none"/><path d="M6 6h4M6 9h3" stroke="#BA7517" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div><div class="hitt">NX-250407-3302</div><div class="hid">Pedro Quispe · 6°B · Pollo a la plancha</div></div>
+      <div style="background:var(--nx-amber-l);color:#633806;font-size:10px;padding:3px 8px;border-radius:20px;flex-shrink:0;font-weight:600;">Pendiente</div>
+    </div>
+    <div class="hi">
+      <div class="hii" style="background:var(--nx-teal-l);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3 3 7-6" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div><div class="hitt">NX-250407-1120</div><div class="hid">Luis Mamani · 7°B · Tallarín rojo</div></div>
+      <div style="background:var(--nx-teal-l);color:#085041;font-size:10px;padding:3px 8px;border-radius:20px;flex-shrink:0;font-weight:600;">Entregado</div>
+    </div>
+    <div style="height:8px;"></div>
+  </div>
+  <div class="bn">
+    <button class="ni" onclick="G('p-home')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 9l7-6 7 6v8H13v-5H7v5H3V9z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Inicio</span></button>
+    <button class="ni" onclick="G('p-menu')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Menú</span></button>
+    <button class="ni" onclick="G('p-wallet')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="6" width="16" height="11" rx="2" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">Billetera</span></button>
+    <button class="ni" onclick="G('p-consumo')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 14l4-5 3 3 3-4 4 6H4z" stroke="#888" stroke-width="1.4" fill="none" stroke-linejoin="round"/></svg><span class="nl">Consumo</span></button>
+    <button class="ni active"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="2" width="14" height="16" rx="2" stroke="#534AB7" stroke-width="1.4" fill="none"/><path d="M7 7h6M7 10h6M7 13h4" stroke="#534AB7" stroke-width="1.2" stroke-linecap="round"/><circle cx="14" cy="14" r="4" fill="#f4f5f9" stroke="#534AB7" stroke-width="1.3"/><path d="M12.5 14l1 1 2-2" stroke="#534AB7" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl" style="color:#534AB7;">Orden</span></button>
+    <button class="ni" onclick="G('p-chat')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 5h12a1 1 0 011 1v7a1 1 0 01-1 1H7l-3 2V6a1 1 0 011-1z" stroke="#888" stroke-width="1.4" fill="none"/></svg><span class="nl">IA</span></button>
+    <button class="ni" onclick="G('p-config')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="#888" stroke-width="1.4" fill="none"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="#888" stroke-width="1.2" stroke-linecap="round"/></svg><span class="nl">Config.</span></button>
+  </div>
+</div>
+
+<!-- ===== ORDEN CONFIRMADA ===== -->
+<div class="pg" id="p-orden-confirmada">
+  <div class="sb"><span class="st">9:41</span><div class="si"><span>●●●</span><span>82%</span></div></div>
+  <div style="background:#0d0d2b;padding:12px 14px 16px;flex-shrink:0;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div style="width:28px;height:28px;background:var(--nx-purple);border-radius:8px;display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 16 16" fill="none" width="14" height="14"><polygon points="8,1 15,4.5 15,11.5 8,15 1,11.5 1,4.5" fill="none" stroke="#AFA9EC" stroke-width="1"/><polygon points="8,4 12,6.5 12,9.5 8,12 4,9.5 4,6.5" fill="#AFA9EC"/></svg></div>
+      <div><div style="color:#fff;font-size:14px;font-weight:600;">Nexus Infinity</div><div style="color:#AFA9EC;font-size:10px;">Comprobante de entrega</div></div>
+    </div>
+  </div>
+  <div class="scr">
+    <div style="display:flex;flex-direction:column;align-items:center;padding:24px 14px;">
+
+      <!-- Success icon -->
+      <div style="width:80px;height:80px;background:var(--nx-teal-l);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:16px;border:3px solid var(--nx-teal);">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M8 18l6 6 14-12" stroke="#1D9E75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div style="font-size:20px;font-weight:600;color:var(--text);margin-bottom:4px;">¡Pedido entregado!</div>
+      <div style="font-size:13px;color:var(--text3);text-align:center;margin-bottom:20px;">Tu pedido fue registrado exitosamente</div>
+
+      <!-- Comprobante -->
+      <div style="background:var(--card);border-radius:16px;width:100%;padding:16px;border:0.5px solid var(--border);margin-bottom:12px;">
+        <div style="text-align:center;margin-bottom:14px;">
+          <div style="font-size:11px;color:var(--text3);letter-spacing:0.5px;margin-bottom:4px;">NÚMERO DE ORDEN</div>
+          <div style="font-size:20px;font-weight:600;color:var(--nx-purple);font-family:monospace;letter-spacing:1px;" id="entrega-num">NX-250407-1234</div>
+        </div>
+        <div style="border-top:0.5px dashed var(--border);padding-top:12px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:12px;color:var(--text3);">Estudiante</span><span style="font-size:12px;font-weight:600;">Carlos Mamani</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:12px;color:var(--text3);">Menú entregado</span><span style="font-size:12px;font-weight:600;text-align:right;max-width:55%;" id="entrega-menu">Pollo a la plancha</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:12px;color:var(--text3);">Hora de entrega</span><span style="font-size:12px;font-weight:600;" id="entrega-hora">11:45</span></div>
+          <div style="display:flex;justify-content:space-between;padding-top:8px;border-top:0.5px solid var(--border);"><span style="font-size:14px;font-weight:600;">Total descontado</span><span style="font-size:15px;font-weight:600;color:var(--nx-purple);" id="entrega-total">Bs. 12.00</span></div>
+        </div>
+      </div>
+
+      <!-- Notif padre -->
+      <div class="ab gr" style="margin:0 0 12px;width:100%;">
+        <div class="abi" style="background:var(--nx-teal);"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+        <div><div class="abt gr">Notificación enviada a papá y mamá</div><div class="abd gr">Se informó que Carlos recogió su almuerzo hoy a las <span id="entrega-hora2">11:45</span>.</div></div>
+      </div>
+
+      <!-- Saldo restante -->
+      <div style="background:var(--nx-dark2);border-radius:12px;width:100%;padding:12px 14px;border:0.5px solid var(--nx-dark3);display:flex;align-items:center;justify-content:space-between;">
+        <div style="color:#AFA9EC;font-size:12px;">Saldo restante</div>
+        <div style="color:#fff;font-size:16px;font-weight:600;">Bs. 30.50</div>
+      </div>
+
+      <div style="height:16px;"></div>
+    </div>
+  </div>
+  <button class="btn-p" onclick="G('p-orden')" style="margin-bottom:4px;">Nueva orden</button>
+  <button class="btn-o" onclick="G('p-home')" style="margin-bottom:0;">Ir al inicio</button>
+  <div style="padding-bottom:max(8px,env(safe-area-inset-bottom,8px));"></div>
+</div>
+
+</body>
+</html>
